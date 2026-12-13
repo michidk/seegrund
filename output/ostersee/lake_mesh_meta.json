@@ -1,0 +1,33 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  672400.0,
+  5295500.0
+ ],
+ "water_level_nhn": 588.0,
+ "contour_levels": [
+  560.0,
+  580.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 20.0,
+ "name": "Gro\u00dfer Ostersee",
+ "vertices": 5606,
+ "faces": 8858,
+ "flat_faces": 3130,
+ "inferred_faces": 5204,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.291507719622151,
+   47.778130105860015
+  ],
+  [
+   11.311375600560707,
+   47.80123647634859
+  ]
+ ]
+}
