@@ -1,0 +1,32 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  667000.0,
+  5285600.0
+ ],
+ "water_level_nhn": 655.4,
+ "contour_levels": [
+  650.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 5.399999999999977,
+ "name": "Riegsee",
+ "vertices": 3646,
+ "faces": 5585,
+ "flat_faces": 909,
+ "inferred_faces": 4676,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.217426093047596,
+   47.68870978146517
+  ],
+  [
+   11.235419510271948,
+   47.71490199274485
+  ]
+ ]
+}
