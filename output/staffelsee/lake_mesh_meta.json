@@ -1,0 +1,33 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  662100.0,
+  5284600.0
+ ],
+ "water_level_nhn": 648.6,
+ "contour_levels": [
+  620.0,
+  640.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 20.0,
+ "name": "Staffelsee",
+ "vertices": 15480,
+ "faces": 26040,
+ "flat_faces": 5157,
+ "inferred_faces": 17243,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.131545349430468,
+   47.678314541338395
+  ],
+  [
+   11.18864060341311,
+   47.71040094809261
+  ]
+ ]
+}
