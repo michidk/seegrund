@@ -1,0 +1,42 @@
+{
+  "name": "Schliersee",
+  "slug": "schliersee",
+  "crs": "EPSG:25832",
+  "bbox_wgs84": [
+    11.8473,
+    47.7086,
+    11.8753,
+    47.7359
+  ],
+  "water_level_nhn": 776.7,
+  "contours": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_linie",
+    "klasse_like": "Hoehenlinie%Gewaesser%",
+    "elevation_field": "hoehe",
+    "densify_m": 6
+  },
+  "shoreline": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_flaeche",
+    "klasse_like": "Binnensee%"
+  },
+  "terrain": {
+    "product": "dgm5xyz",
+    "tile_url": "https://download1.bayernwolke.de/a/dgm/dgm5xyz/{e}_{n}.zip",
+    "tile_km": 1,
+    "margin_km": 2,
+    "step_m": 5,
+    "decimate_full": 2,
+    "decimate_embed": 12
+  },
+  "imagery": {
+    "wms": "https://geoservices.bayern.de/od/wms/dop/v1/dop40",
+    "layer": "by_dop40c",
+    "m_per_px_full": 2,
+    "tile_m": 2000,
+    "m_per_px_embed": 16
+  },
+  "attribution": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de (DTK50 Vektor, DGM5, DOP40), CC BY 4.0",
+  "water_level_source": "DGM5 mean over the DTK50 lake polygon 776.74 m NHN (DHHN2016); not a gauge reading"
+}

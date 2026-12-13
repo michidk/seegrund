@@ -1,0 +1,42 @@
+{
+  "name": "Königssee",
+  "slug": "koenigssee",
+  "crs": "EPSG:25832",
+  "bbox_wgs84": [
+    12.9569,
+    47.5179,
+    13.0015,
+    47.592
+  ],
+  "water_level_nhn": 603.2,
+  "contours": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_linie",
+    "klasse_like": "Hoehenlinie%Gewaesser%",
+    "elevation_field": "hoehe",
+    "densify_m": 6
+  },
+  "shoreline": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_flaeche",
+    "klasse_like": "Binnensee%"
+  },
+  "terrain": {
+    "product": "dgm5xyz",
+    "tile_url": "https://download1.bayernwolke.de/a/dgm/dgm5xyz/{e}_{n}.zip",
+    "tile_km": 1,
+    "margin_km": 2,
+    "step_m": 5,
+    "decimate_full": 2,
+    "decimate_embed": 12
+  },
+  "imagery": {
+    "wms": "https://geoservices.bayern.de/od/wms/dop/v1/dop40",
+    "layer": "by_dop40c",
+    "m_per_px_full": 2,
+    "tile_m": 2000,
+    "m_per_px_embed": 16
+  },
+  "attribution": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de (DTK50 Vektor, DGM5, DOP40), CC BY 4.0",
+  "water_level_source": "DGM5 mean over the DTK50 lake polygon 603.19 m NHN (DHHN2016); not a gauge reading"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "seegrund",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.38.1",
+    "@babylonjs/loaders": "9.38.1",
+    "@babylonjs/materials": "^9.38.1",
+    "earcut": "^3.2.4"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

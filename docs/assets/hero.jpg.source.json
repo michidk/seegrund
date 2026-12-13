@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "tool": "readme-skill/0.1.0",
+  "inputHash": "6a53e404bd91a8596d6dab97c2c78179f940a6f0c6f78bf7fbc4e5d64172e5d1",
+  "outputHash": "bb3f94021fe63288ab0fee539f404917e7745cab320df1df6127bd0a3cfe675b",
+  "specification": {
+    "operation": "media",
+    "format": ".jpg",
+    "width": 1600,
+    "quality": 85,
+    "play": false,
+    "crop": [
+      0,
+      380,
+      2560,
+      960
+    ],
+    "variant": "local",
+    "sharp": "0.35.5"
+  },
+  "source": "browser-screenshot-localhost-mxlz8f8b-83f1d60b.png"
+}

@@ -1,0 +1,52 @@
+@import "../../ui.css";
+html,body{margin:0;background:#061427}
+#wrap{position:relative;height:100vh;overflow:hidden;background:#061427}
+#c{display:block;width:100%;height:100vh}
+#wrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at center,transparent 45%,rgba(2,12,24,.75) 100%)}
+#wrap.under::after{opacity:1}
+#wrap .card{z-index:2}  /* cards stay above the underwater vignette */
+#panel{top:12px;left:12px}
+#wrap[data-view=orbit] .dv,#wrap:not([data-view=orbit]) .ov{display:none!important}
+#wrap[data-view=orbit] #tp:has(.lakesel[hidden]){display:none}
+#read{bottom:12px;left:12px;padding:8px 12px;max-width:calc(100vw - 250px)}
+#about{bottom:12px;right:12px}
+#legend{bottom:68px;right:12px;padding:10px 12px}
+#about[open]~#legend{display:none}  /* the open card grows upward over the legend */
+@media (max-width:1250px){#wrap:not([data-view=orbit]) #about{bottom:90px}}  /* clear the dive readout */
+#bar{width:180px;height:8px;background:linear-gradient(90deg,#f7fbff,#6baed6,#2171b5,#08306b,#02102a);border-radius:4px}
+.lr{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
+@media (max-width:700px){#legend{display:none}#read{max-width:calc(100vw - 48px);font-size:12px}}
+#tp{top:12px;right:12px;padding:10px 12px;width:190px}
+#map{display:block;width:190px;height:190px;border-radius:10px;cursor:pointer}
+#mapz{float:right;letter-spacing:0;text-transform:none;font-weight:500}
+#tp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#stat{bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;padding:0;max-width:calc(100% - 24px);z-index:1}
+#stat .cell{padding:8px 16px;border-left:1px solid var(--line);min-width:64px}
+#stat .cell:first-child{border-left:0}
+#stat .k{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+#stat .v{font-size:17px;font-weight:650;white-space:nowrap}#stat .v small{font-size:11px;font-weight:500;color:var(--muted)}
+#stat .big .v{font-size:24px;color:var(--accent);line-height:1.15}
+#cross{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-3px;border:1px solid rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+@media (max-width:700px){#tp{top:56px}#stat .pos{display:none}#stat .cell{padding:6px 10px}#stat .big .v{font-size:19px}}
+/* labels over the canvas: places, dive spots and depth marks, positioned by the app every frame */
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#labels>div{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;color:#fff;font-size:12px;line-height:1}
+#labels .poi{display:flex;align-items:center;gap:5px;transform-origin:0 50%}
+#labels .poi img{width:18px;height:18px}
+#labels .poi span,#labels .dep{background:rgba(6,20,39,.6);padding:4px 6px;border-radius:4px}
+#labels .dep{color:#dff3ff;font-weight:700;font-size:11px}
+/* loading screen: the lake outline drawn as nested depth rings, lit one after another like a sounding */
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:5;color:var(--muted);background:radial-gradient(ellipse at 50% 40%,#0d2f4f 0%,#061427 55%,#02070f 100%);transition:opacity .8s,visibility 0s .8s}
+#load.done{opacity:0;visibility:hidden;pointer-events:none}
+#load .ld{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;text-align:center}
+#load .rings{width:min(46vw,220px);height:auto;margin-bottom:12px;overflow:visible}
+#load use,#load path{fill:none;stroke:var(--accent);stroke-width:1.2px;vector-effect:non-scaling-stroke;opacity:.18;animation:ld-ping 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .22s)}
+#load use:first-of-type,#load .rings .shore{stroke:#cfe6f5;opacity:.55;animation:none;stroke-width:1.6px}
+@keyframes ld-ping{0%,100%{opacity:.15}35%{opacity:.85}}
+#ld-name{color:var(--fg);font-size:22px;font-weight:650;letter-spacing:.01em}
+#ld-step{font-size:12.5px;min-height:1.3em}
+#load .ld-bar{width:180px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+#load .ld-bar i{display:block;height:100%;width:var(--p,8%);background:var(--accent);border-radius:inherit;transition:width .4s}
+#load.err .ld-bar,#load.err use,#load.err path{display:none}
+#load.err #ld-step{color:#ffb4a8;max-width:42ch}
+@media (prefers-reduced-motion:reduce){#load use,#load path{animation:none;opacity:.4}#load,#load .ld-bar i{transition:none}}

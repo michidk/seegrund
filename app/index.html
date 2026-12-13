@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seegrund</title></head><body>
+<div id="wrap" data-view="orbit"><canvas id="c"></canvas><div id="labels"></div><div id="cross" class="dv"></div><div id="load" role="status" aria-live="polite"><div class="ld"><svg class="rings" viewBox="-52 -52 104 104" aria-hidden="true"><defs><path id="ld-shore" d="M0-46C18-46 30-34 30-20S46 2 42 18 28 46 4 46-40 36-42 14-34-14-26-26-16-46 0-46Z"/></defs><use href="#ld-shore" transform="scale(1)" style="--i:0"/><use href="#ld-shore" transform="scale(0.8)" style="--i:1"/><use href="#ld-shore" transform="scale(0.61)" style="--i:2"/><use href="#ld-shore" transform="scale(0.43)" style="--i:3"/><use href="#ld-shore" transform="scale(0.26)" style="--i:4"/><use href="#ld-shore" transform="scale(0.11)" style="--i:5"/></svg><b id="ld-name">Seegrund</b><span id="ld-step">Finding lakes…</span><div class="ld-bar"><i></i></div></div></div>
+<nav class="card ui" id="views"><a href="?view=orbit" data-v="orbit">Orbit</a><a href="?view=fp" data-v="fp">Flycam</a><a href="?view=dive" data-v="dive">Dive</a></nav>
+<details class="card ui" id="panel" open>
+  <summary><div class="brand"><b id="name"></b><span id="h-sub"></span></div></summary>
+  <div class="body">
+    <div class="dv">
+      <div class="sec">Controls</div>
+      <div class="keys">
+        <span>Click</span><span>capture the mouse, <kbd>Esc</kbd> releases; or drag</span>
+        <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>move</span>
+        <span><kbd>Space</kbd> <kbd>Ctrl</kbd></span><span id="h-ud"></span>
+        <span><kbd>Shift</kbd></span><span id="h-fast"></span>
+        <span><kbd>F</kbd></span><span>dive torch on, off</span>
+      </div>
+      <p class="note" id="h-note"></p>
+      <label class="rng"><div><span>Underwater visibility</span><b id="visv">1×</b></div><input id="vis" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+      <label class="sw"><span>Torch</span><input id="lamp" type="checkbox"></label>
+    </div>
+    <div class="sec">Layers</div>
+    <label class="sw"><span>Contour lines</span><input id="lines" type="checkbox" checked></label>
+    <label class="sw"><span>Depth labels</span><input id="depths" type="checkbox"></label>
+    <label class="sw"><span>Water surface</span><input id="water" type="checkbox" checked></label>
+    <label class="sw"><span>Dive spots</span><input id="dives" type="checkbox" checked></label>
+    <label class="sw"><span>Places</span><input id="pois" type="checkbox"></label>
+    <label class="sw"><span>Buildings<small>OSM footprints; height from OSM or 6 m</small></span><input id="houses" type="checkbox" checked></label>
+    <label class="sw"><span>Trees<small>OSM single trees, plus placeholders filling OSM woodland</small></span><input id="trees" type="checkbox" checked></label>
+    <label class="sw"><span>Shore objects<small>OSM piers, boathouses, boat ramps, buoys, moorings, bathing spots, benches, wrecks</small></span><input id="shore" type="checkbox" checked></label>
+    <div class="sec">Data quality</div>
+    <label class="sw"><span>Flat facets<small>no relief information inside one contour</small></span><input id="flat" type="checkbox"></label>
+    <label class="sw"><span>Inferred shallows<small>straight slope from the shoreline, not surveyed</small></span><input id="inf" type="checkbox"></label>
+    <div><div class="sec">View</div>
+    <label class="rng"><div><span>Vertical exaggeration</span><b id="vev">1×</b></div><input id="ve" type="range" min="1" max="4" step="0.25" value="1"></label>
+    <label class="rng"><div><span>Quality<small>trees and houses as models, woodland density, resolution, effects; reloads</small></span></div>
+    <select class="lake" id="quality" aria-label="Quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>
+  </div>
+</details>
+<div class="card ui" id="tp">
+  <div class="lakesel"><div class="sec" style="margin-top:0">Lake</div><select class="lake" id="lake" aria-label="Lake"></select></div>
+  <div class="dv"><div class="sec">Map <span id="mapz"></span></div><canvas id="map" width="380" height="380" role="img" aria-label="Mini map with your track; click to change the zoom" title="Click to change the zoom"></canvas><div class="sec">Jump to</div><div class="chips"><button class="chip" data-p="deep">Deepest point</button></div></div>
+</div>
+<details class="card ui" id="about">
+  <summary><div class="brand"><b>About the data</b></div></summary>
+  <div class="body">
+    <p class="note">Bed: contour lines of the LDBV DTK50 Vektor, <span id="ivl"></span> apart, joined by straight slopes (short line scraps squeezed against another level on steep walls are left out, and the slope across them counts as inferred); the shallows are a straight slope from the shoreline, not surveyed. Land: LDBV DGM5 laser scan with the DOP40 orthophoto. Places, buildings, trees and shore objects: OpenStreetMap, drawn as placeholder models; building heights without an OSM tag are 6 m, and trees in woodland are scattered placeholders, not mapped trees. Sky, waves, reflections, light shafts, bubbles, particles and light fall-off are decoration.</p>
+    <p class="note num" id="stats"></p>
+  </div>
+</details>
+<div class="card ui num ov" id="read">Hover the lake bed for depth</div>
+<div class="card ui ov" id="legend"><div id="bar"></div><div class="lr"><span>0 m</span><span>depth</span><span id="lmax"></span></div></div>
+<div class="card ui num dv" id="stat">
+  <div class="cell"><div class="k">Mode</div><div class="v" id="h-mode">…</div></div>
+  <div class="cell"><div class="k">Speed</div><div class="v"><span id="h-spd">0.0</span> <small>m/s</small></div></div>
+  <div class="cell big"><div class="k" id="h-dk">Depth</div><div class="v"><span id="h-depth">0.0</span> <small>m</small></div></div>
+  <div class="cell"><div class="k" id="h-bk">Bed here</div><div class="v"><span id="h-bed">…</span> <small id="h-bu">m</small></div></div>
+  <div class="cell"><div class="k">Heading</div><div class="v"><span id="h-head">0</span>° <small id="h-card">N</small></div></div>
+  <div class="cell pos"><div class="k">EPSG:25832</div><div class="v" style="font-size:12px;font-weight:500;line-height:1.3">E <span id="h-e"></span><br>N <span id="h-n"></span></div></div>
+</div></div>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

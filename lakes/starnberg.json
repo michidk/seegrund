@@ -1,0 +1,58 @@
+{
+  "name": "Starnberger See",
+  "slug": "starnberg",
+  "crs": "EPSG:25832",
+  "bbox_wgs84": [
+    11.22,
+    47.78,
+    11.42,
+    48.02
+  ],
+  "water_level_nhn": 584.1,
+  "water_level_source": "WWA Weilheim Tiefenkarte 1980: MWsp 584.17 m ü. NN; DGM5 mean over lake 584.09",
+  "contours": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_linie",
+    "klasse_like": "Hoehenlinie%Gewaesser%",
+    "elevation_field": "hoehe",
+    "densify_m": 6
+  },
+  "shoreline": {
+    "gpkg": "source/dtk50.gpkg",
+    "layer": "dtk50_flaeche",
+    "klasse_like": "Binnensee%"
+  },
+  "terrain": {
+    "product": "dgm5xyz",
+    "tile_url": "https://download1.bayernwolke.de/a/dgm/dgm5xyz/{e}_{n}.zip",
+    "tile_km": 1,
+    "margin_km": 2,
+    "step_m": 5,
+    "decimate_full": 2,
+    "decimate_embed": 12
+  },
+  "imagery": {
+    "wms": "https://geoservices.bayern.de/od/wms/dop/v1/dop40",
+    "layer": "by_dop40c",
+    "m_per_px_full": 2,
+    "m_per_px_embed": 16,
+    "tile_m": 2000
+  },
+  "sites": {
+    "steilwand": {
+      "lat": 47.92952,
+      "lon": 11.33226,
+      "label": "Steilwand slope",
+      "offset_e_m": -60,
+      "heading_deg": 225
+    },
+    "wasserwacht": {
+      "lat": 47.93015,
+      "lon": 11.33261,
+      "label": "Wasserwacht",
+      "offset_e_m": 0,
+      "heading_deg": 270
+    }
+  },
+  "attribution": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de (DTK50 Vektor, DGM5, DOP40), CC BY 4.0"
+}
