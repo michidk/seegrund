@@ -39,6 +39,8 @@ class LandMaskPlugin extends MaterialPluginBase {
     return {
       CUSTOM_FRAGMENT_DEFINITIONS: "uniform sampler2D landMask;",
       CUSTOM_FRAGMENT_MAIN_BEGIN: "#ifdef LANDMASK\nif(texture2D(landMask,(vPositionW.xz-landRect.xy)*landRect.zw).r<(128.-.5*127./8.)/255.)discard;\n#endif",
+      // The Bavarian orthophoto is plain white where it has no imagery (Austria); the land there keeps the plain green instead.
+      CUSTOM_FRAGMENT_UPDATE_DIFFUSE: "#if defined(LANDMASK) && defined(DIFFUSE)\nif(min(baseColor.r,min(baseColor.g,baseColor.b))>.98)baseColor.rgb=vec3(.2,.3,.17);\n#endif",
     };
   }
 }
