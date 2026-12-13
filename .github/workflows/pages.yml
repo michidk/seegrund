@@ -36,6 +36,10 @@ jobs:
         working-directory: app
         run: bun install --frozen-lockfile
 
+      - name: Test
+        working-directory: app
+        run: bun test
+
       # the lake data in output/<slug>/ is committed; only the app and the model copies are built here
       - name: Build viewer
         working-directory: app

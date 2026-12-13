@@ -10,6 +10,7 @@ import { MiniMap } from "./minimap";
 import { Player } from "./player";
 import { loadModels } from "./models";
 import { createOsm } from "./osm";
+import { pickViewpoint } from "./viewpoint";
 import { QUALITY, QUALITY_LEVEL, setQuality, type QualityLevel } from "./quality";
 import { createShore } from "./shore";
 import { createLakebed } from "./lakebed";
@@ -133,20 +134,13 @@ async function start() {
     const s = spots[Math.floor(Math.random() * spots.length)];
     player.place(s.x, s.y, ((Math.atan2(cx - s.x, cn - s.y) * 180) / Math.PI + 360) % 360); // facing the lake centre
   };
-  // Free camera: hovering over land 500 m back from a random shore point, looking down at it. Of a few tries the lowest
-  // land wins, so a mountain ridge is less likely to block the view.
+  // Free camera: over land behind the shore, high enough to clear nearby slopes, at the spot with the widest view of open water.
   const spawnFly = () => {
-    let best: [number, number, number, number[]] | null = null;
-    for (let t = 0; t < 40; t++) {
-      const p = D.shore[Math.floor(Math.random() * D.shore.length)], dx = p[0] - cx, dn = p[1] - cn, L = Math.hypot(dx, dn) || 1;
-      const x = p[0] + (dx / L) * 500, n = p[1] + (dn / L) * 500, h = ground.landHeight(x, n);
-      if (h !== null && h > 0 && ground.bed(x, n) === null && (!best || h < best[2])) best = [x, n, h, p];
-    }
-    if (!best) return spawn();
-    const [x, n, , p] = best;
-    player.place(x, n, ((Math.atan2(p[0] - x, p[1] - n) * 180) / Math.PI + 360) % 360);
-    player.pos.y += 120;
-    player.pitch = Math.atan2(player.pos.y, Math.hypot(p[0] - x, p[1] - n));
+    const v = pickViewpoint(D.shore, cx, cn, (x, n) => ground.landHeight(x, n), (x, n) => ground.bed(x, n) !== null);
+    if (!v) return spawn();
+    player.place(v.x, v.n, v.yaw);
+    player.pos.y = v.y * +ve.value;
+    player.pitch = v.pitch;
   };
 
   // settings shared by all views
