@@ -1,0 +1,39 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  659100.0,
+  5319200.0
+ ],
+ "water_level_nhn": 532.8,
+ "contour_levels": [
+  460.0,
+  470.0,
+  480.0,
+  490.0,
+  500.0,
+  510.0,
+  520.0,
+  530.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 10.0,
+ "name": "Ammersee",
+ "vertices": 107033,
+ "faces": 204716,
+ "flat_faces": 4511,
+ "inferred_faces": 33683,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.092245202489455,
+   47.93631712524482
+  ],
+  [
+   11.173845188120717,
+   48.07683166913876
+  ]
+ ]
+}

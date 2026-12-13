@@ -1,0 +1,34 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  629700.0,
+  5267600.0
+ ],
+ "water_level_nhn": 815.0,
+ "contour_levels": [
+  760.0,
+  780.0,
+  800.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 20.0,
+ "name": "Alpsee (Schwangau)",
+ "vertices": 3277,
+ "faces": 5638,
+ "flat_faces": 573,
+ "inferred_faces": 2150,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   10.711920035987603,
+   47.544221220576375
+  ],
+  [
+   10.735440242338848,
+   47.553927754214584
+  ]
+ ]
+}
