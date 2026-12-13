@@ -1,0 +1,25 @@
+# local tooling and downloads (rebuilt by pipeline.sh)
+.venv/
+__pycache__/
+source/
+app/node_modules/
+
+# built by CI or pipeline.sh
+output/app/
+output/models/
+
+# orthophotos: the app fetches them from the LDBV WMS at runtime
+output/*/tex/*.jpg
+output/*/water.jpg
+output/*/terrain_embed.jpg
+
+# older three.js pages and exports, local only
+output/*/*.html
+output/*/terrain_embed.json
+output/*/terrain_embed_m.png
+output/*/lake_mesh.obj
+output/lake_viewer.html
+
+# scratch
+output/_shots/
+output/_lodtest/
