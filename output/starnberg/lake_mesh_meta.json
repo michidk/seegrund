@@ -1,0 +1,45 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  672900.0,
+  5308900.0
+ ],
+ "water_level_nhn": 584.1,
+ "contour_levels": [
+  460.0,
+  470.0,
+  480.0,
+  485.0,
+  490.0,
+  500.0,
+  510.0,
+  520.0,
+  530.0,
+  540.0,
+  550.0,
+  560.0,
+  570.0,
+  580.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 10.0,
+ "name": "Starnberger See",
+ "vertices": 152855,
+ "faces": 296135,
+ "flat_faces": 11293,
+ "inferred_faces": 30276,
+ "overspan_faces": 25,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.266870078945242,
+   47.82163284598719
+  ],
+  [
+   11.359947036677928,
+   47.99921121853948
+  ]
+ ]
+}
