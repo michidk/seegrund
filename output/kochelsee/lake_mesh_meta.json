@@ -1,0 +1,34 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  675600.0,
+  5279900.0
+ ],
+ "water_level_nhn": 598.5,
+ "contour_levels": [
+  540.0,
+  560.0,
+  580.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 20.0,
+ "name": "Kochelsee",
+ "vertices": 11974,
+ "faces": 20941,
+ "flat_faces": 1638,
+ "inferred_faces": 8678,
+ "overspan_faces": 6,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   11.312123947563913,
+   47.6337716674207
+  ],
+  [
+   11.363252837104646,
+   47.66279171383875
+  ]
+ ]
+}

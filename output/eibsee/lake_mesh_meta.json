@@ -1,0 +1,33 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  648800.0,
+  5258000.0
+ ],
+ "water_level_nhn": 972.7,
+ "contour_levels": [
+  940.0,
+  960.0
+ ],
+ "grid_m": 25.0,
+ "span_m": 20.0,
+ "name": "Eibsee",
+ "vertices": 4366,
+ "faces": 6845,
+ "flat_faces": 1897,
+ "inferred_faces": 4270,
+ "overspan_faces": 0,
+ "densify_m": 6.0,
+ "source": "LDBV DTK50 Vektor V2.2 (Oct 2026), dtk50_linie.hoehe, CC BY 4.0 Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de",
+ "shoreline_source": "DTK50 Vektor dtk50_flaeche Binnensee polygon, used as 0 m depth ring; faces touching it are inferred",
+ "bbox_wgs84": [
+  [
+   10.957530305420402,
+   47.45200955080676
+  ],
+  [
+   10.989862256579732,
+   47.46469702191974
+  ]
+ ]
+}
