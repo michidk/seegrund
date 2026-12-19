@@ -1,6 +1,7 @@
 import { type Camera, Matrix, type Mesh, Quaternion, type Scene, TransformNode, Vector3 } from "@babylonjs/core";
 import type { Ground } from "./ground";
 import { instances, type Models } from "./models";
+import { QUALITY } from "./quality";
 
 const CELL = 25, R = 175; // scatter cells in metres; drawn within R of the camera, measured on the map
 const TRIES = 40; // candidate spots per cell
@@ -10,7 +11,8 @@ const KINDS: Kind[] = ["stonewort", "pondweed", "stones", "boulder"];
 
 /**
  * Rocks and water plants scattered at random on the lake bed around the camera. Decoration only: no survey maps rocks
- * or plants here. Plants follow rough depth ranges (stoneworts 0.5 to 10 m, pondweed 1 to 6 m) in patchy meadows;
+ * or plants here. Plants follow rough depth ranges (stoneworts 0.5 to 10 m, pondweed 1 to 6 m) in patchy meadows,
+ * densest in the 0.5 to 4 m shallows (QUALITY.plants times);
  * rocks are commoner in the shallows. Each cell is seeded from its position, so a spot always gets the same objects.
  */
 export function createLakebed(scene: Scene, ground: Ground, models: Models) {
@@ -42,6 +44,14 @@ export function createLakebed(scene: Scene, ground: Ground, models: Models) {
       const s = 0.6 + 0.8 * a;
       // boulders stretch freely (0.5x to 2x per axis); the rest keep their proportions
       rows.push(x, n, h, yaw, ...(KINDS[k] === "boulder" ? [0.5 + 1.5 * a, 0.5 + 1.5 * b, 0.5 + 1.5 * c] : [s, s, s]), k);
+    }
+    // extra plants in the shallows, drawn after the rest so the objects above stay where they were
+    for (let t = 0; t < TRIES * (QUALITY.plants - 1); t++) {
+      const x = (i + rnd()) * CELL, n = (j + rnd()) * CELL, r = rnd(), yaw = rnd() * 6.28, s = 0.6 + 0.8 * rnd();
+      const h = ground.bed(x, n);
+      if (h === null || h > -0.5 || h < -4) continue;
+      const k = r < 0.6 * meadow ? 0 : r < 0.6 * meadow + (h < -1 ? 0.3 * meadow : 0) ? 1 : -1;
+      if (k >= 0) rows.push(x, n, h, yaw, s, s, s, k);
     }
     cells.set(key, rows);
     return rows;
