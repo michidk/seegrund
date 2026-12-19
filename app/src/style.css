@@ -70,3 +70,4 @@ html,body{margin:0;background:#061427}
 .alllakes:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.pk-card,.pk-card path{transition:none;animation:none!important}}
 @media (max-width:500px){.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk-card{padding:10px}#pick{padding-top:28px}}
+.pk-links{display:flex;gap:16px;margin-top:10px;font-size:14px}.pk-links a,#about a{color:var(--accent)}

@@ -88,10 +88,13 @@ export interface Lake {
   osm: OsmLayer;
 }
 
+/** Depth colours from the water surface to the deepest contour, as RGB 0..1 (the legend in the viewer). */
+export const DEPTH_RAMP = [[0.97, 0.98, 1], [0.42, 0.68, 0.84], [0.13, 0.44, 0.71], [0.03, 0.19, 0.42], [0.01, 0.06, 0.16]];
+
 /** Folder that holds the lake folders: served at / in dev, one level above the built app. */
 export const DATA_ROOT = import.meta.env.DEV ? "/" : "../";
 
-async function json<T>(url: string): Promise<T> {
+export async function json<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();

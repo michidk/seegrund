@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data spec – Seegrund</title><link rel="stylesheet" href="/src/pages.css"></head><body class="page">
+<header class="top"><a class="home" href="./">Seegrund</a><nav><a href="./">Viewer</a><a href="data.html">Raw data</a><a href="spec.html" aria-current="page">Data spec</a></nav></header>
+<main class="doc">
+<h1>Data spec</h1>
+<p class="lead">The files the pipeline publishes for every lake, what each field means, and which parts are measured. All of it is plain JSON plus one binary grid, served next to the viewer and free to reuse under the source licences below.</p>
+<ul class="toc">
+  <li><a href="#conventions">Conventions</a></li>
+  <li><a href="#layout">File layout</a></li>
+  <li><a href="#lakes-json">lakes.json</a></li>
+  <li><a href="#lake-files">Per-lake files</a></li>
+  <li><a href="#app-json">app.json</a></li>
+  <li><a href="#lake-mesh">lake_mesh.json</a></li>
+  <li><a href="#classes">Triangle classes</a></li>
+  <li><a href="#terrain">terrain.json and terrain.bin</a></li>
+  <li><a href="#imagery">Imagery and land masks</a></li>
+  <li><a href="#pois">pois.json</a></li>
+  <li><a href="#osm">osm.json</a></li>
+  <li><a href="#licences">Sources and licences</a></li>
+</ul>
+
+<h2 id="conventions">Conventions</h2>
+<ul>
+  <li><b>Horizontal coordinates</b> are local metres: ETRS89 / UTM zone 32N (<code>EPSG:25832</code>) minus the lake's <code>origin</code>. <code>x</code> is east, <code>y</code> (or <code>n</code>) is north. Add the origin back to get EPSG:25832 coordinates.</li>
+  <li><b>Elevations</b> are metres above NHN in the DHHN2016 height system, unless a field says it is a depth.</li>
+  <li><b>Water level</b> (<code>water_level_nhn</code>) is the mean DGM5 laser-scan height over the lake polygon, not a gauge reading. Depth = water level − elevation.</li>
+  <li><b>Angles</b>: headings are compass degrees (0 = north, clockwise) unless marked as radians.</li>
+</ul>
+
+<h2 id="layout">File layout</h2>
+<pre><code>lakes.json                 list of lakes, for the picker
+&lt;slug&gt;/app.json            viewer settings for one lake
+&lt;slug&gt;/lake_mesh.json      lake bed: vertices, triangles, contours, shoreline
+&lt;slug&gt;/lake_mesh_meta.json the mesh header on its own
+&lt;slug&gt;/terrain.json        land grid header
+&lt;slug&gt;/terrain.bin         land heights
+&lt;slug&gt;/terrain_texture_meta.json  orthophoto tile layout
+&lt;slug&gt;/tex/{c}_{r}m.png    land mask per orthophoto tile
+&lt;slug&gt;/pois.json          places from OpenStreetMap
+&lt;slug&gt;/osm.json           buildings, vegetation and shore objects from OpenStreetMap
+&lt;slug&gt;/icons/*.svg        place icons</code></pre>
+<p>Paths are relative to the site root (<code>https://michidk.github.io/seegrund/</code>). The <a href="data.html">raw data page</a> links each file per lake.</p>
+
+<h2 id="lakes-json">lakes.json</h2>
+<p>An array, one entry per lake.</p>
+<div class="tw"><table>
+<tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>slug</code></td><td>string</td><td>Folder name and <code>?lake=</code> value.</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>Display name.</td></tr>
+<tr><td><code>outline.shore</code></td><td>SVG path</td><td>Simplified shoreline and islands, north up, scaled into a −46…46 box. For drawing only.</td></tr>
+<tr><td><code>outline.depth</code></td><td>SVG path[]</td><td>Four simplified contour levels, shallow to deep, same box.</td></tr>
+<tr><td><code>deepest</code></td><td>number | null</td><td>Water level minus the deepest contour, rounded metres. The true deepest point can be a few metres deeper.</td></tr>
+<tr><td><code>area_km2</code></td><td>number</td><td>Water area of the lake polygon without islands.</td></tr>
+</table></div>
+
+<h2 id="lake-files">Per-lake files</h2>
+
+<h3 id="app-json">app.json</h3>
+<div class="tw"><table>
+<tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>name</code>, <code>slug</code></td><td>string</td><td>As in lakes.json.</td></tr>
+<tr><td><code>water_level_nhn</code></td><td>number</td><td>Water level, m NHN.</td></tr>
+<tr><td><code>sites</code></td><td>object</td><td>Named start points: <code>key → [x, y, heading°, label]</code>. Often empty.</td></tr>
+<tr><td><code>tile_m</code></td><td>number</td><td>Edge length of one orthophoto tile, metres.</td></tr>
+<tr><td><code>photo</code></td><td>URL template</td><td>WMS GetMap request for one tile; replace <code>{bbox}</code> with <code>west,south,east,north</code> in EPSG:25832.</td></tr>
+<tr><td><code>water.url</code>, <code>water.ext</code></td><td>URL, number[4]</td><td>Orthophoto over the lake and its extent <code>[west, south, east, north]</code> in local metres.</td></tr>
+</table></div>
+
+<h3 id="lake-mesh">lake_mesh.json</h3>
+<p>The lake bed as a triangulated irregular network built only from source contour lines and the shoreline. <code>lake_mesh_meta.json</code> repeats <code>meta</code> on its own.</p>
+<div class="tw"><table>
+<tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>v</code></td><td>[x, y, z][]</td><td>Vertices; <code>z</code> in m NHN. Every vertex lies on a contour, on the shoreline (at water level), or on a densifying grid inside a wide triangle (interpolated between its two bounding contour levels).</td></tr>
+<tr><td><code>f</code></td><td>[a, b, c][]</td><td>Triangles as vertex indices. The last <code>meta.overspan_faces</code> triangles span a missing contour line.</td></tr>
+<tr><td><code>shore</code></td><td>[x, y][]</td><td>Outer shoreline ring (DTK50 lake polygon).</td></tr>
+<tr><td><code>islands</code></td><td>[x, y][][]</td><td>Island rings.</td></tr>
+<tr><td><code>contours</code></td><td>{h, xy}[]</td><td>Source contour lines after cleaning: level <code>h</code> in m NHN and its vertices.</td></tr>
+<tr><td><code>meta.crs</code></td><td>string</td><td><code>EPSG:25832</code>.</td></tr>
+<tr><td><code>meta.origin</code></td><td>[E, N]</td><td>Offset of the local coordinates.</td></tr>
+<tr><td><code>meta.water_level_nhn</code></td><td>number</td><td>Water level.</td></tr>
+<tr><td><code>meta.contour_levels</code></td><td>number[]</td><td>Contour levels present, m NHN.</td></tr>
+<tr><td><code>meta.grid_m</code>, <code>meta.densify_m</code>, <code>meta.span_m</code></td><td>number</td><td>Build parameters: densifying grid spacing, vertex spacing along contours, and the largest gap between adjacent levels (a triangle spanning more counts as overspan).</td></tr>
+<tr><td><code>meta.vertices</code>, <code>meta.faces</code>, <code>meta.flat_faces</code>, <code>meta.inferred_faces</code>, <code>meta.overspan_faces</code></td><td>number</td><td>Counts.</td></tr>
+<tr><td><code>meta.source</code>, <code>meta.shoreline_source</code></td><td>string</td><td>Provenance.</td></tr>
+<tr><td><code>meta.bbox_wgs84</code></td><td>[[lon, lat], [lon, lat]]</td><td>South-west and north-east corners.</td></tr>
+</table></div>
+
+<h3 id="classes">Triangle classes</h3>
+<p>The data says different amounts about different triangles. Readers should keep them apart, as the viewer does:</p>
+<div class="tw"><table>
+<tr><th>Class</th><th>Rule</th><th>What it means</th></tr>
+<tr><td>Sloped</td><td>Corners on two adjacent contour levels.</td><td>A straight slope between two surveyed contours. Steps inside one interval are not represented.</td></tr>
+<tr><td>Flat</td><td>All three corners on one contour level.</td><td>A plateau the contours cannot resolve; the real bed may be lower.</td></tr>
+<tr><td>Inferred</td><td>A corner above the shallowest contour (on the shoreline ring), or among the last <code>overspan_faces</code>.</td><td>Not surveyed: a straight slope from the shoreline to the shallowest contour, or across a missing contour line.</td></tr>
+</table></div>
+
+<h3 id="terrain">terrain.json and terrain.bin</h3>
+<p>The land around the lake on a regular grid. <code>terrain.bin</code> is <code>nx × ny</code> little-endian <code>int16</code> values, row by row from south to north, west to east within a row. Grid point <code>(i, j)</code> is at local <code>(x0 + i·dx, y0 + j·dx)</code>, index <code>j·nx + i</code>.</p>
+<div class="tw"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>x0</code>, <code>y0</code>, <code>dx</code>, <code>nx</code>, <code>ny</code></td><td>Grid origin and spacing in local metres, and size.</td></tr>
+<tr><td><code>z_file</code>, <code>z_dtype</code>, <code>z_scale</code></td><td>The binary file; height in m NHN = value × <code>z_scale</code> (0.1).</td></tr>
+<tr><td><code>nodata</code></td><td>−32768: inside the lake polygon (blanked; the bed comes from lake_mesh.json).</td></tr>
+<tr><td><code>nodata_land</code></td><td>−32767: land without DGM5 data, for example outside Bavaria. Not filled.</td></tr>
+<tr><td><code>water_level_nhn</code>, <code>source</code></td><td>As above; within one cell plus 15 m of the shoreline the land is ramped to the water level so land and water meet.</td></tr>
+</table></div>
+
+<h3 id="imagery">Imagery and land masks</h3>
+<p>The orthophoto is not published here; the viewer fetches it from the LDBV DOP40 WMS at runtime using the URLs in app.json. <code>terrain_texture_meta.json</code> holds the tile layout: <code>extent_25832</code>, <code>water_extent_25832</code>, <code>tile_m</code>, <code>cols</code>, <code>rows</code>, <code>px</code> (pixels per tile edge) and <code>source</code>.</p>
+<p><code>tex/{c}_{r}m.png</code> is a greyscale land mask per tile: column <code>c</code> from the west, row <code>r</code> from the south, image row 0 at the north edge. Each pixel is the signed distance to the DTK50 shoreline, <code>128 + d·127/8</code> with <code>d</code> in metres, positive on land (islands count as land), clamped to 0…255. The viewer keeps land down to 0.5 m into the lake (mask value 120) and cuts it there.</p>
+
+<h3 id="pois">pois.json</h3>
+<p>An array of <code>{x, y, icon, name}</code>: towns, peaks, marinas, ferry piers, beaches, viewpoints, castles, dive sites and stations from OpenStreetMap. <code>icon</code> names a Tabler icon in <code>icons/</code>.</p>
+
+<h3 id="osm">osm.json</h3>
+<p>OpenStreetMap objects on the land, in local metres. Fields added later may be missing in older files.</p>
+<div class="tw"><table>
+<tr><th>Field</th><th>Shape</th><th>Meaning</th></tr>
+<tr><td><code>buildings</code></td><td>{p, h, r?, c?}[]</td><td>Footprint ring <code>p</code>; height <code>h</code> from the OSM height tag, else levels × 3 m, else a guessed 6 m. <code>r</code> = smallest rotated rectangle <code>[cx, cy, long side, short side, heading of the long side in radians from north, footprint/rectangle area]</code>. <code>c</code> = 1 for churches and chapels.</td></tr>
+<tr><td><code>trees</code></td><td>[x, y][]</td><td>Single trees mapped in OSM.</td></tr>
+<tr><td><code>forest</code>, <code>scrub</code>, <code>reeds</code></td><td>[x, y][]</td><td>Points scattered on a jittered grid inside OSM woodland, scrub and reed beds. Not mapped plants: OSM only says the area is woodland, scrub or reed.</td></tr>
+<tr><td><code>piers</code></td><td>{l, area, w}[]</td><td>Pier centre line or outline <code>l</code>, whether it is an area, width in metres.</td></tr>
+<tr><td><code>boathouses</code></td><td>{c, w, d, a}[]</td><td>Rotated rectangle: centre, long side, short side, heading of the long side in radians from north.</td></tr>
+<tr><td><code>slipways</code></td><td>[x, y][][]</td><td>Boat ramp lines.</td></tr>
+<tr><td><code>benches</code></td><td>[x, y, heading°][]</td><td>Benches and the direction they face.</td></tr>
+<tr><td><code>buoys</code>, <code>moorings</code>, <code>bathing</code>, <code>wrecks</code></td><td>[x, y][]</td><td>Points.</td></tr>
+<tr><td><code>source</code></td><td>string</td><td>Attribution.</td></tr>
+</table></div>
+
+<h2 id="licences">Sources and licences</h2>
+<ul>
+  <li>Lake bed contours and shoreline: LDBV DTK50 Vektor; land: LDBV DGM5; imagery: LDBV DOP40. CC BY 4.0, Bayerische Vermessungsverwaltung – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>.</li>
+  <li>Places, buildings, vegetation and shore objects: © OpenStreetMap contributors, ODbL.</li>
+  <li>Place icons: Tabler Icons, MIT.</li>
+</ul>
+<p>Built by the pipeline in the <a href="https://github.com/michidk/seegrund">repository</a>; see its README for how each step works.</p>
+</main>
+</body></html>

@@ -6,5 +6,5 @@ export default defineConfig(({ command }) => ({
   base: "./",
   publicDir: command === "serve" ? "../output" : false,
   server: { fs: { allow: [".."] } },
-  build: { outDir: "../output/app", emptyOutDir: true, chunkSizeWarningLimit: 4000 },
+  build: { outDir: "../output/app", emptyOutDir: true, chunkSizeWarningLimit: 4000, rollupOptions: { input: ["index.html", "data.html", "spec.html"] } },
 }));

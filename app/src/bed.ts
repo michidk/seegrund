@@ -2,14 +2,13 @@ import {
   Color3, Material, MaterialPluginBase, Mesh, MeshBuilder, Scene, StandardMaterial, Texture, TransformNode, Vector3, VertexData,
   type AbstractEngine, type MaterialDefines, type SubMesh, type UniformBuffer,
 } from "@babylonjs/core";
-import type { Lake } from "./data";
+import { DEPTH_RAMP, type Lake } from "./data";
 import type { Ground } from "./ground";
 
 /** Values the bed shader reads every frame; set by the scene loop. */
 export const bedFx = { time: 0, caustics: 0, exaggeration: 1, torch: 0 };
 
 // depth colours, shallow to deep
-const RAMP = [[0.97, 0.98, 1], [0.42, 0.68, 0.84], [0.13, 0.44, 0.71], [0.03, 0.19, 0.42], [0.01, 0.06, 0.16]];
 
 /**
  * Adds to the standard material: the orthophoto blended over the depth colours (planar, from world position),
@@ -88,7 +87,7 @@ export function createBed(scene: Scene, lake: Lake, ground: Ground): Bed {
   const colors = new Float32Array(V.length * 4);
   for (let i = 0; i < V.length; i++) {
     const t = Math.max(0, Math.min(1, (W - V[i][2]) / dMax)), k = Math.min(3, Math.floor(t * 4)), f = t * 4 - k;
-    for (let c = 0; c < 3; c++) colors[4 * i + c] = RAMP[k][c] + (RAMP[k + 1][c] - RAMP[k][c]) * f;
+    for (let c = 0; c < 3; c++) colors[4 * i + c] = DEPTH_RAMP[k][c] + (DEPTH_RAMP[k + 1][c] - DEPTH_RAMP[k][c]) * f;
     colors[4 * i + 3] = 1;
   }
 

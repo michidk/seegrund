@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://michidk.github.io/seegrund/"><b>Open the viewer</b></a> ·
+  <a href="https://michidk.github.io/seegrund/app/data.html">Raw data</a> ·
+  <a href="https://michidk.github.io/seegrund/app/spec.html">Data spec</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#the-viewer">The viewer</a> ·
   <a href="#lakes">Lakes</a> ·
