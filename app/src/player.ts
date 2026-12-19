@@ -18,9 +18,6 @@ export class Player {
   pitch = 0;
   fly = true;
   motion: Motion = "Flying";
-  speed = 0;
-  /** Ground under the eye, scaled by the exaggeration; null outside the data. */
-  groundY: number | null = null;
   active = false;
   /** Called when the diver breathes out. */
   onExhale = () => {};
@@ -93,7 +90,6 @@ export class Player {
 
   update(dt: number) {
     const k = this.keys, P = this.pos, K = this.scale();
-    const before = P.clone();
     const fast = k.ShiftLeft || k.ShiftRight, down = k.ControlLeft || k.ControlRight;
     const f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), r = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0), moving = f !== 0 || r !== 0;
     const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw), cp = Math.cos(this.pitch);
@@ -138,9 +134,7 @@ export class Player {
       this.breath = 1;
     }
 
-    this.groundY = gy;
     this.motion = this.fly ? "Flying" : this.swim ? (dpv ? "DPV" : "Swimming") : "Walking";
-    this.speed += (Vector3.Distance(P, before) / Math.max(dt, 1e-3) - this.speed) * 0.15;
     const cam = this.camera, fov = dpv ? FOV_DPV : FOV;
     cam.fov += (fov - cam.fov) * Math.min(1, dt * 4);
     P.addToRef(this.bob, cam.position);

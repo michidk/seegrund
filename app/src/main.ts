@@ -113,7 +113,7 @@ async function start() {
   player.onJump = () => map.breakTrack();
   player.onExhale = () => fx.exhale(player.pos, player.camera.getDirection(Vector3.Forward()));
 
-  // jump targets: the configured sites, the deepest point, and a random dive spot to start at
+  // jump targets: the configured sites (buttons), and a random dive spot or the deepest point to start at
   const deepPoint = D.v.reduce((a, b) => (b[2] < a[2] ? b : a));
   const jump = (key: string) => {
     if (key === "deep") return player.place(deepPoint[0], deepPoint[1], 0);
@@ -129,6 +129,7 @@ async function start() {
     chips.prepend(b);
   }
   chips.querySelectorAll<HTMLButtonElement>("button").forEach((b) => (b.onclick = () => jump(b.dataset.p!)));
+  $("jumps").hidden = !chips.children.length;
   const spawn = () => {
     const spots = labels.diveSpots;
     if (!spots.length) return jump(Object.keys(lake.info.sites)[0] || "deep");
@@ -255,14 +256,9 @@ async function start() {
     if (map.dirty || now - mapAt > 250) { mapAt = now; map.draw(player.pos.x, player.pos.z, hd); }
     if (now - hudAt > 100) {
       hudAt = now;
-      const y = eye.y, g = player.groundY, land = g !== null && g > 0;
-      $("h-mode").textContent = player.motion;
-      $("h-spd").textContent = player.speed.toFixed(1);
+      const y = eye.y;
       $("h-dk").textContent = y < 0 ? "Depth" : "Above water";
       $("h-depth").textContent = Math.abs(y / K).toFixed(1);
-      $("h-bk").textContent = land ? "Ground" : "Bed here";
-      $("h-bed").textContent = g === null ? "n/a" : land ? (g / K + W).toFixed(0) : (-g / K).toFixed(1);
-      $("h-bu").textContent = land ? "m NHN" : "m";
       $("h-head").textContent = hd.toFixed(0);
       $("h-card").textContent = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(hd / 45) % 8];
       $("h-e").textContent = (eye.x + origin[0]).toFixed(0);
