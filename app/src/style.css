@@ -71,3 +71,12 @@ html,body{margin:0;background:#061427}
 @media (prefers-reduced-motion:reduce){.pk-card,.pk-card path{transition:none;animation:none!important}}
 @media (max-width:500px){.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk-card{padding:10px}#pick{padding-top:28px}}
 .pk-links{display:flex;gap:16px;margin-top:10px;font-size:14px}.pk-links a,#about a{color:var(--accent)}
+/* settings: a modal opened from the view switcher */
+#views button{display:grid;place-items:center;margin-left:2px;padding:0 10px;border:0;border-left:1px solid var(--line);border-radius:0 999px 999px 0;background:none;color:var(--muted);cursor:pointer}
+#views button:hover{color:var(--fg)}
+#settings{position:fixed;inset:0;margin:auto;padding:0;width:340px;max-width:calc(100vw - 32px);max-height:min(80vh,720px);overflow:auto}
+#settings::backdrop{background:rgba(2,8,16,.55);backdrop-filter:blur(2px)}
+#settings .set-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 4px;margin:0;position:sticky;top:0;background:inherit}
+#settings .set-head b{font-size:15px}
+#settings .x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+#settings .x:hover{color:var(--fg)}

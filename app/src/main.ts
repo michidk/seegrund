@@ -47,6 +47,9 @@ async function start() {
   const select = $<HTMLSelectElement>("lake");
   for (const l of lakes) select.add(new Option(l.name, l.slug, false, l.slug === slug));
   select.onchange = () => { query.set("lake", select.value); location.search = query.toString(); };
+  const settings = $<HTMLDialogElement>("settings");
+  $("set-open").onclick = () => settings.showModal();
+  settings.onclick = (e) => { if (e.target === settings) settings.close(); }; // a click on the backdrop closes it
   const quality = $<HTMLSelectElement>("quality");
   quality.value = QUALITY_LEVEL;
   quality.onchange = () => setQuality(quality.value as QualityLevel);
@@ -269,7 +272,6 @@ async function start() {
   applyExaggeration();
   const wanted = query.get("view") as View;
   setView(VIEWS.includes(wanted) ? wanted : "orbit");
-  if (innerWidth < 700) $<HTMLDetailsElement>("panel").open = false;
   addEventListener("resize", () => engine.resize());
   engine.runRenderLoop(() => scene.render());
   loading("Preparing shaders and textures…", 0.85);
