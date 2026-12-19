@@ -9,17 +9,17 @@
 <h2 id="conventions">Conventions</h2>
 <ul>
   <li><b>Horizontal coordinates</b> are local metres: ETRS89 / UTM zone 32N (<code>EPSG:25832</code>) minus the lake's <code>meta.origin</code>. <code>x</code> is east, <code>y</code> is north.</li>
-  <li><b>Elevations</b> are metres above NHN in the DHHN2016 height system.</li>
+  <li><b>Elevations</b> are metres above German standard sea level (NHN, height system DHHN2016), written m NHN.</li>
   <li><b>Water level</b> (<code>meta.water_level_nhn</code>) is the mean DGM5 laser-scan height over the lake polygon, not a gauge reading. Depth = water level − elevation.</li>
 </ul>
 
 <h2 id="source">Source</h2>
-<p>LDBV DTK50 Vektor, the GeoPackage <code>dtk50.gpkg</code> in <a href="https://geodaten.bayern.de/odd/m/2/dtkvektor/dtk50/DTK50_Vektor_QGIS.zip">DTK50_Vektor_QGIS.zip</a>:</p>
+<p>The 1:50,000 topographic map of the Bavarian survey office (LDBV), vector edition (DTK50 Vektor): the GeoPackage <code>dtk50.gpkg</code> in <a href="https://geodaten.bayern.de/odd/m/2/dtkvektor/dtk50/DTK50_Vektor_QGIS.zip">DTK50_Vektor_QGIS.zip</a>:</p>
 <ul>
-  <li><b>Depth contours:</b> table <code>dtk50_linie</code>, <code>klasse LIKE 'Hoehenlinie%Gewaesser%'</code>, elevation in <code>hoehe</code>, inside the lake's bounding box and touching the lake polygon. Short broken scraps squeezed against a line of another level are dropped.</li>
-  <li><b>Shoreline:</b> table <code>dtk50_flaeche</code>, the largest <code>klasse LIKE 'Binnensee%'</code> polygon in the box. It enters the mesh as a ring at water level.</li>
+  <li><b>Depth contours:</b> the underwater contour lines, inside the lake's bounding box and touching the lake polygon. In the source these are the lines table <code>dtk50_linie</code> with class <code>klasse LIKE 'Hoehenlinie%Gewaesser%'</code> (contour line, water), elevation in the column <code>hoehe</code> (height). Short broken scraps squeezed against a line of another level are dropped.</li>
+  <li><b>Shoreline:</b> the largest lake polygon in the box, from the areas table <code>dtk50_flaeche</code> with class <code>klasse LIKE 'Binnensee%'</code> (inland lake). It enters the mesh as a ring at water level.</li>
 </ul>
-<p>The contour interval is whatever the map has, often 10 m or 20 m (high-mountain classes), sometimes with extra lines in between; the README lists it per lake. The <a href="data.html">raw data page</a> draws every file as published.</p>
+<p>The contour interval is whatever the map has, often 10 m, or 20 m in the high-mountain classes (<code>Hochgebirge</code>), sometimes with extra lines in between; the README lists it per lake. The <a href="data.html">raw data page</a> draws every file as published.</p>
 
 <h2 id="lake-mesh">lake_mesh.json</h2>
 <p>The lake bed as a triangulated irregular network built only from source contour lines and the shoreline. <code>lake_mesh_meta.json</code> repeats <code>meta</code> on its own.</p>
@@ -50,6 +50,6 @@
 </table></div>
 
 <h2 id="licences">Licence</h2>
-<p>DTK50 Vektor and DGM5: CC BY 4.0, Bayerische Vermessungsverwaltung – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>. The pipeline is in the <a href="https://github.com/michidk/seegrund">repository</a>.</p>
+<p>DTK50 Vektor and DGM5 (the 5 m laser-scan elevation model): CC BY 4.0, Bayerische Vermessungsverwaltung (Bavarian Surveying Administration) – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>. The pipeline is in the <a href="https://github.com/michidk/seegrund">repository</a>.</p>
 </main>
 </body></html>
