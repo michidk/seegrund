@@ -23,7 +23,7 @@ try{const s=new URLSearchParams(location.search).get("lake"),l=JSON.parse(sessio
         <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>move</span>
         <span><kbd>Space</kbd> <kbd>Ctrl</kbd></span><span id="h-ud"></span>
         <span><kbd>Shift</kbd></span><span id="h-fast"></span>
-        <span><kbd>F</kbd></span><span>dive torch on, off</span>
+        <span class="dive-only"><kbd>F</kbd></span><span class="dive-only">torch on, off</span>
       </div>
       <p class="note" id="h-note"></p>
     </div>
@@ -34,7 +34,7 @@ try{const s=new URLSearchParams(location.search).get("lake"),l=JSON.parse(sessio
   <div class="body">
     <div class="dv">
       <label class="rng"><div><span>Underwater visibility</span><b id="visv">1×</b></div><input id="vis" type="range" min="0.25" max="4" step="0.25" value="1"></label>
-      <label class="sw"><span>Torch</span><input id="lamp" type="checkbox"></label>
+      <label class="sw dive-only"><span>Torch</span><input id="lamp" type="checkbox"></label>
     </div>
     <div class="sec">Layers</div>
     <label class="sw"><span>Contour lines</span><input id="lines" type="checkbox" checked></label>

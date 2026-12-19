@@ -246,8 +246,9 @@ async function start() {
     water.setMode(isOrbit ? "map" : under ? "below" : "above");
     bed.lines.setEnabled(input("lines").checked && (isOrbit || under)); // from above, the rippled surface hides them
     water.update(now / 1000, sky.fogColor, density);
-    fx.setTorch(!isOrbit && lamp.checked, under);
-    bedFx.torch = !isOrbit && lamp.checked ? 1 : 0;
+    const torchOn = view === "dive" && lamp.checked; // the torch is diving gear: not in the orbit or free camera
+    fx.setTorch(torchOn, under);
+    bedFx.torch = torchOn ? 1 : 0;
     fx.update(eye, under ? -eye.y : 0);
     shadow.update(!isOrbit, player.pos, player.yaw, player.motion === "Walking", sky.daylight, dt);
     labels.update(scene, K);

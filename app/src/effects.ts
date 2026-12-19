@@ -1,4 +1,4 @@
-import { Color3, Color4, DynamicTexture, Engine, MeshBuilder, ParticleSystem, Scene, SpotLight, StandardMaterial, TransformNode, Vector3, type Camera } from "@babylonjs/core";
+import { Color3, Color4, DynamicTexture, Effect, Engine, Mesh, MeshBuilder, ParticleSystem, Scene, ShaderMaterial, SpotLight, Vector3, type Camera } from "@babylonjs/core";
 
 function sprite(scene: Scene, name: string, draw: (x: CanvasRenderingContext2D) => void): DynamicTexture {
   const t = new DynamicTexture(name, 64, scene, true);
@@ -33,35 +33,40 @@ export function createDiveEffects(scene: Scene, camera: Camera): DiveEffects {
     x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   });
 
-  // torch: a spot light held at the lower right of the view
-  const ANGLE = 0.33, HAND = new Vector3(0.28, -0.22, 0);
-  const torch = new SpotLight("torch", HAND, Vector3.Forward(), ANGLE * 2, 6, scene);
+  // torch: a spot light held at the lower right of the view. A wide cutoff with a steep exponent fades the light spot
+  // smoothly to nothing; a narrow cutoff would end it in a hard ring.
+  const ANGLE = 0.33, HAND = new Vector3(0.28, -0.22, 0), BEAM = 22;
+  const torch = new SpotLight("torch", HAND, Vector3.Forward(), 1.4, 18, scene);
   torch.parent = camera;
   torch.diffuse = new Color3(1, 0.94, 0.81);
   torch.specular = Color3.Black();
   torch.intensity = 5;
   torch.range = 60;
   torch.setEnabled(false);
-  // visible beam: soft additive glows along the light axis, growing with the cone and fading with distance (no hard outline)
-  const beam = new TransformNode("beam", scene);
-  beam.parent = camera;
-  beam.position.copyFrom(HAND);
-  const glow = new StandardMaterial("beam", scene);
-  glow.emissiveTexture = glow.opacityTexture = speck;
-  glow.emissiveColor = new Color3(1, 0.94, 0.81);
-  glow.disableLighting = true;
+  // visible beam: an open cone from the hand, added to the image; brightest along the axis near the torch, fading with
+  // distance and towards the cone's silhouette, so it has no hard outline
+  Effect.ShadersStore.torchBeamVertexShader = `precision highp float;
+attribute vec3 position;attribute vec3 normal;uniform mat4 world;uniform mat4 worldViewProjection;
+varying vec3 vW;varying vec3 vN;varying float vT;
+void main(){vW=(world*vec4(position,1.)).xyz;vN=normalize(mat3(world)*normal);vT=.5+position.y/${BEAM.toFixed(1)};gl_Position=worldViewProjection*vec4(position,1.);}`;
+  Effect.ShadersStore.torchBeamFragmentShader = `precision highp float;
+uniform vec3 eye;uniform vec3 tint;varying vec3 vW;varying vec3 vN;varying float vT;
+void main(){float face=abs(dot(normalize(vN),normalize(eye-vW)));
+  float a=pow(face,3.)*pow(1.-clamp(vT,0.,1.),2.)*smoothstep(0.,.08,vT)*.16;
+  gl_FragColor=vec4(tint*a,1.);}`;
+  const glow = new ShaderMaterial("beam", scene, "torchBeam", { attributes: ["position", "normal"], uniforms: ["world", "worldViewProjection", "eye", "tint"], needAlphaBlending: true });
+  glow.setColor3("tint", new Color3(1, 0.94, 0.81));
   glow.alphaMode = Engine.ALPHA_ADD;
-  glow.fogEnabled = false;
   glow.disableDepthWrite = true;
   glow.backFaceCulling = false;
-  for (let i = 0; i < 9; i++) {
-    const d = 1.2 + i * i * 0.22, p = MeshBuilder.CreatePlane("beam", { size: Math.tan(ANGLE) * d * 2.2 }, scene);
-    p.material = glow;
-    p.parent = beam;
-    p.position.z = d;
-    p.visibility = 0.035 * (1 - i / 10);
-    p.isPickable = false;
-  }
+  glow.onBindObservable.add(() => glow.getEffect()?.setVector3("eye", camera.globalPosition));
+  // the cylinder's wide end is its top (+y); tipped forward it points along the view, apex at the hand
+  const beam = MeshBuilder.CreateCylinder("beam", { height: BEAM, diameterTop: 2 * Math.tan(ANGLE) * BEAM, diameterBottom: 0, tessellation: 36, cap: Mesh.NO_CAP }, scene);
+  beam.material = glow;
+  beam.parent = camera;
+  beam.rotation.x = Math.PI / 2;
+  beam.position.set(HAND.x, HAND.y, BEAM / 2);
+  beam.isPickable = false;
   beam.setEnabled(false);
 
   // suspended particles in a 24 m box around the eye, so movement through the water is visible
