@@ -6,14 +6,8 @@ import { Ground } from "./ground";
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const BUCKETS = 24; // depth colour steps for sloped triangles
 const FILES: [string, string][] = [
-  ["app.json", "name, water level, start points, imagery URLs"],
   ["lake_mesh.json", "bed vertices, triangles, contours, shoreline"],
   ["lake_mesh_meta.json", "the mesh header on its own"],
-  ["terrain.json", "land grid header"],
-  ["terrain.bin", "land heights, int16 × 0.1 m"],
-  ["terrain_texture_meta.json", "orthophoto tile layout"],
-  ["pois.json", "OSM places"],
-  ["osm.json", "OSM buildings, trees, shore objects"],
 ];
 
 const rgb = (c: number[]) => `rgb(${c.map((v) => Math.round(v * 255)).join(",")})`;
