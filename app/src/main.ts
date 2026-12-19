@@ -18,6 +18,7 @@ import { createBoats } from "./boats";
 import { createTerrain } from "./terrain";
 import { createWater } from "./water";
 import { createDiverShadow } from "./shadow";
+import { showPicker } from "./picker";
 
 type View = "orbit" | "fp" | "dive";
 const VIEWS: View[] = ["orbit", "fp", "dive"];
@@ -39,7 +40,9 @@ function loading(step: string, done: number) {
 
 async function start() {
   const lakes = await loadLakeList();
-  const slug = lakes.some((l) => l.slug === query.get("lake")) ? query.get("lake")! : lakes[0].slug;
+  // without a known ?lake= the page is the lake picker; a card links to ?lake=<slug>
+  if (!lakes.some((l) => l.slug === query.get("lake"))) return showPicker(lakes, query);
+  const slug = query.get("lake")!;
   const select = $<HTMLSelectElement>("lake");
   for (const l of lakes) select.add(new Option(l.name, l.slug, false, l.slug === slug));
   select.onchange = () => { query.set("lake", select.value); location.search = query.toString(); };
