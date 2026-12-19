@@ -70,7 +70,7 @@ html,body{margin:0;background:#061427}
 .alllakes:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.pk-card,.pk-card path{transition:none;animation:none!important}}
 @media (max-width:500px){.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk-card{padding:10px}#pick{padding-top:28px}}
-.pk-links{display:flex;gap:16px;margin-top:10px;font-size:14px}.pk-links a,#about a{color:var(--accent)}
+.pk-links{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:1100px;margin:20px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}.pk-links a,#about a{color:var(--accent)}
 /* settings: a modal opened from the view switcher */
 #views button{display:grid;place-items:center;margin-left:2px;padding:0 10px;border:0;border-left:1px solid var(--line);border-radius:0 999px 999px 0;background:none;color:var(--muted);cursor:pointer}
 #views button:hover{color:var(--fg)}
