@@ -64,9 +64,7 @@ async function start() {
   document.title = `${lake.info.name} – Seegrund`;
   $("name").textContent = lake.info.name;
   const deepest = W - Math.min(...D.meta.contour_levels);
-  $("ivl").textContent = `${D.meta.span_m || 10} m`;
   $("lmax").textContent = `${deepest.toFixed(0)} m`;
-  $("stats").textContent = `${D.v.length.toLocaleString()} vertices, ${D.f.length.toLocaleString()} triangles, ${D.meta.flat_faces.toLocaleString()} flat, ${(D.meta.inferred_faces || 0).toLocaleString()} inferred (shallows). Deepest contour ${W - deepest} m NHN = ${deepest.toFixed(1)} m.`;
 
   const canvas = $<HTMLCanvasElement>("c"), wrap = $("wrap");
   const engine = new Engine(canvas, true, { stencil: false });

@@ -9,10 +9,7 @@ html,body{margin:0;background:#061427}
 #wrap[data-view=orbit] .dv,#wrap:not([data-view=orbit]) .ov{display:none!important}
 #wrap[data-view=orbit] #tp:has(.lakesel[hidden]){display:none}
 #read{bottom:12px;left:12px;padding:8px 12px;max-width:calc(100vw - 250px)}
-#about{bottom:12px;right:12px}
-#legend{bottom:68px;right:12px;padding:10px 12px}
-#about[open]~#legend{display:none}  /* the open card grows upward over the legend */
-@media (max-width:1250px){#wrap:not([data-view=orbit]) #about{bottom:90px}}  /* clear the dive readout */
+#legend{bottom:12px;right:12px;padding:10px 12px}
 #bar{width:180px;height:8px;background:linear-gradient(90deg,#f7fbff,#6baed6,#2171b5,#08306b,#02102a);border-radius:4px}
 .lr{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
 @media (max-width:700px){#legend{display:none}#read{max-width:calc(100vw - 48px);font-size:12px}}
@@ -70,7 +67,7 @@ html,body{margin:0;background:#061427}
 .alllakes:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.pk-card,.pk-card path{transition:none;animation:none!important}}
 @media (max-width:500px){.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk-card{padding:10px}#pick{padding-top:28px}}
-.pk-links{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:1100px;margin:20px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}.pk-links a,#about a{color:var(--accent)}
+.pk-links{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:1100px;margin:20px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}.pk-links a{color:var(--accent)}
 /* settings: a modal opened from the view switcher */
 #views button{display:grid;place-items:center;margin-left:2px;padding:0 10px;border:0;border-left:1px solid var(--line);border-radius:0 999px 999px 0;background:none;color:var(--muted);cursor:pointer}
 #views button:hover{color:var(--fg)}
