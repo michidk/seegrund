@@ -50,3 +50,23 @@ html,body{margin:0;background:#061427}
 #load.err .ld-bar,#load.err use,#load.err path{display:none}
 #load.err #ld-step{color:#ffb4a8;max-width:42ch}
 @media (prefers-reduced-motion:reduce){#load use,#load path{animation:none;opacity:.4}#load,#load .ld-bar i{transition:none}}
+/* lake picker: the start page when no ?lake= is given */
+#pick{min-height:100vh;box-sizing:border-box;padding:48px 16px 32px;color:var(--fg);background:radial-gradient(ellipse at 50% 0%,#0d2f4f 0%,#061427 60%,#02070f 100%)}
+#pick[hidden]{display:none}
+#pick header{max-width:1100px;margin:0 auto 28px}
+#pick h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:.01em}
+#pick header p,.pk-note{margin:0;color:var(--muted);font-size:14px}
+.pk-note{max-width:1100px;margin:24px auto 0;font-size:12px}
+.pk-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.pk-card{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,30,52,.6);color:inherit;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.pk-card:hover,.pk-card:focus-visible{border-color:var(--accent);background:rgba(16,44,74,.8);transform:translateY(-2px)}
+.pk-card svg{width:100%;aspect-ratio:1;margin-bottom:8px;overflow:visible}
+.pk-card path{fill:none;stroke:var(--accent);stroke-width:1px;vector-effect:non-scaling-stroke;opacity:calc(.3 + var(--i) * .15)}
+.pk-card path.shore{fill:rgba(107,174,214,.12);stroke:#cfe6f5;stroke-width:1.4px;opacity:.8}
+.pk-card:hover path:not(.shore){animation:ld-ping 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .22s)}
+.pk-card b{font-size:15px;font-weight:650}
+.pk-card span{color:var(--muted);font-size:12px}
+.alllakes{display:inline-block;margin-top:6px;color:var(--accent);font-size:12px;text-decoration:none}
+.alllakes:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pk-card,.pk-card path{transition:none;animation:none!important}}
+@media (max-width:500px){.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk-card{padding:10px}#pick{padding-top:28px}}

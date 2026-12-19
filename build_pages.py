@@ -67,11 +67,15 @@ def outline(slug):
     return 'M'+'L'.join(c)+('Z' if close else '') if len(c)>1 else ''
   hs=sorted({c['h'] for c in M['contours']},reverse=True);pick=[hs[round(i*(len(hs)-1)/4)] for i in (1,2,3,4)] if len(hs)>3 else hs
   return dict(shore=''.join(path(r,True) for r in [sh,*M.get('islands',[])]),
-              depth=[''.join(path(c['xy'],False) for c in M['contours'] if c['h']==h) for h in pick])
+              depth=[''.join(path(c['xy'],False) for c in M['contours'] if c['h']==h) for h in pick]),M
+def facts(M):
+  """Picker card facts: the deepest contour below the water level (not the true deepest point) and the water area."""
+  w=M['meta']['water_level_nhn'];a=Polygon(M['shore']).area-sum(Polygon(i).area for i in M.get('islands',[]))
+  return dict(deepest=round(w-min(c['h'] for c in M['contours'])) if M['contours'] else None,area_km2=round(a/1e6,1))
 lakes=[]
 for f in sorted(glob.glob('lakes/*.json')):
   L=json.load(open(f))
-  if os.path.exists('output/'+L['slug']+'/index.html'):lakes.append(dict(slug=L['slug'],name=L['name'],outline=outline(L['slug'])))
+  if os.path.exists('output/'+L['slug']+'/index.html'):o,M=outline(L['slug']);lakes.append(dict(slug=L['slug'],name=L['name'],outline=o,**facts(M)))
 json.dump(lakes,open('output/lakes.json','w'),ensure_ascii=False)
 # the root opens the Babylon app (app/, built by `bun run build`); the old root viewer link forwards to its orbit view
 for page in ('index.html','lake_viewer.html'):

@@ -97,8 +97,10 @@ async function json<T>(url: string): Promise<T> {
   return r.json();
 }
 
-/** outline: SVG paths for the loading screen (shoreline, then depth contours from shallow to deep), north up in -46..46. */
-export const loadLakeList = () => json<{ slug: string; name: string; outline?: { shore: string; depth: string[] } }[]>(DATA_ROOT + "lakes.json");
+/** outline: SVG paths for the loading screen and lake picker (shoreline, then depth contours from shallow to deep), north up in -46..46.
+ *  deepest: water level minus the deepest contour, in metres; area_km2: water area without islands. */
+export type LakeEntry = { slug: string; name: string; outline?: { shore: string; depth: string[] }; deepest?: number | null; area_km2?: number };
+export const loadLakeList = () => json<LakeEntry[]>(DATA_ROOT + "lakes.json");
 
 export async function loadLake(slug: string): Promise<Lake> {
   const base = `${DATA_ROOT}${slug}/`;
