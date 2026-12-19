@@ -2,7 +2,7 @@ import "./style.css";
 import { ArcRotateCamera, Engine, Matrix, Scene, Vector3, type AbstractMesh } from "@babylonjs/core";
 import { createAtmosphere } from "./atmosphere";
 import { bedFx, createBed } from "./bed";
-import { loadLake, loadLakeList } from "./data";
+import { type LakeEntry, loadLake, loadLakeList } from "./data";
 import { createDiveEffects } from "./effects";
 import { Ground } from "./ground";
 import { Labels } from "./labels";
@@ -40,6 +40,7 @@ function loading(step: string, done: number) {
 
 async function start() {
   const lakes = await loadLakeList();
+  try { sessionStorage.setItem("seegrund-lakes", JSON.stringify(lakes)); } catch {} // for drawLoader on the next page load
   // without a known ?lake= the page is the lake picker; a card links to ?lake=<slug>
   if (!lakes.some((l) => l.slug === query.get("lake"))) return showPicker(lakes, query);
   const slug = query.get("lake")!;
@@ -51,11 +52,8 @@ async function start() {
   quality.onchange = () => setQuality(quality.value as QualityLevel);
 
   const entry = lakes.find((l) => l.slug === slug)!;
-  $("ld-name").textContent = entry.name;
-  // the real shoreline and depth contours replace the placeholder rings, sounded from the shore inwards
-  if (entry.outline)
-    document.querySelector("#load .rings")!.innerHTML = [entry.outline.shore, ...entry.outline.depth]
-      .map((d, i) => `<path d="${d}" style="--i:${i}"${i ? "" : ' class="shore"'}/>`).join("");
+  // the real shoreline and depth contours replace the placeholder rings, sounded from the shore inwards (index.html)
+  (window as unknown as { drawLoader(l: LakeEntry): void }).drawLoader(entry);
   loading("Downloading lake bed and terrain…", 0.25);
   const lake = await loadLake(slug), D = lake.mesh, W = lake.info.water_level_nhn, origin = D.meta.origin;
   loading("Building the scene…", 0.6);
