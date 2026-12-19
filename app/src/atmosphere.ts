@@ -5,7 +5,7 @@ import {
 import { QUALITY } from "./quality";
 import { SkyMaterial } from "@babylonjs/materials";
 
-const SHALLOW = Color3.FromHexString("#1d6a8c"), DEEP = Color3.FromHexString("#020a14"), AIR = Color3.FromHexString("#ccdff0");
+const SHALLOW = Color3.FromHexString("#22706f"), DEEP = Color3.FromHexString("#020a14"), AIR = Color3.FromHexString("#ccdff0");
 const MAP_BACKGROUND = Color3.FromHexString("#0e1420");
 
 export interface Atmosphere {

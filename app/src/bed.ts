@@ -57,15 +57,17 @@ class BedPlugin extends MaterialPluginBase {
 float bedCaustic(vec2 p,float t){p=mod(p*6.2832,6.2832)-250.;vec2 i=p;float c=1.;
   for(int n=0;n<4;n++){float s=t*.5*(1.-3.5/float(n+1));i=p+vec2(cos(s-i.x)+sin(s+i.y),sin(s-i.y)+cos(s+i.x));c+=1./length(vec2(p.x/(sin(i.x+s)/.005),p.y/(cos(i.y+s)/.005)));}
   return pow(abs(1.17-pow(c/4.,1.4)),8.);}`,
-      // the default would multiply the photo in; mix instead so the depth shading stays readable
-      CUSTOM_FRAGMENT_UPDATE_DIFFUSE: `baseColor.rgb=min(mix(baseColor.rgb,texture2D(bedPhoto,(vPositionW.xz-bedRect.xy)*bedRect.zw).rgb,.45)*bedMul+bedAdd,1.);`,
+      // the default would multiply the photo in; mix instead so the depth shading stays readable. Outside the map view
+      // (caustics on) the blue depth colours give way to a neutral silt, so the water alone tints the bed.
+      CUSTOM_FRAGMENT_UPDATE_DIFFUSE: `baseColor.rgb=min(mix(mix(baseColor.rgb,vec3(.45,.42,.34),bedFx.y),texture2D(bedPhoto,(vPositionW.xz-bedRect.xy)*bedRect.zw).rgb,.45)*bedMul+bedAdd,1.);`,
       CUSTOM_FRAGMENT_BEFORE_FOG: `if(bedFx.y>0.&&vPositionW.y<0.){float d=-vPositionW.y/bedFx.z;
   color.rgb+=vec3(.55,.75,.7)*bedCaustic(vPositionW.xz/5.,bedFx.x)*exp(-d/9.)*min(1.,d*2.)*min(1.,40./distance(vEyePosition.xyz,vPositionW))*.6*bedFx.y;}
-// Water filters colour: red is gone within a few metres, green fades slowly, blue last (overall dimming is the lights' job).
+// Water filters colour: red is gone within a few metres, blue fades a little faster than green, as in the greenish
+// pre-Alpine lakes (overall dimming is the lights' job).
 // The light travels down to the bed (unless the torch lights it from close by) and then to the eye, if the eye is in water.
 if(bedFx.y>0.&&vPositionW.y<0.){float d=-vPositionW.y/bedFx.z,dist=distance(vEyePosition.xyz,vPositionW);
   float path=d*(1.-bedFx.w*exp(-dist/10.))+dist*min(1.,-vPositionW.y/max(vEyePosition.y-vPositionW.y,1e-3));
-  color.rgb*=exp(-vec3(.27,.035,0.)*path);}`,
+  color.rgb*=exp(-vec3(.27,.035,.05)*path);}`,
     };
   }
 }
