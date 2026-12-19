@@ -2,7 +2,7 @@ import { Matrix, Quaternion, type Scene, TransformNode, Vector3 } from "@babylon
 import type { Ground } from "./ground";
 import { instances, type Models } from "./models";
 
-const BOATS = 30;
+const PER_KM2 = 4, MIN_BOATS = 8, MAX_BOATS = 120; // fleet size follows the water area
 const WIND = Math.PI / 4; // the direction the wind blows toward, as a map bearing: a south-westerly
 const NO_GO = 0.8; // radians either side of straight upwind that no boat sails
 const TURN = 0.25; // radians per second
@@ -14,7 +14,8 @@ const open = (g: Ground, x: number, n: number) => g.inLake(x, n) && (g.bed(x, n)
  * Sailing dinghies cruising between random points on open water. Decoration only, not real traffic: one fixed wind,
  * no boat points closer than NO_GO to it, each heels to leeward and bobs a little. Boats pass through each other.
  */
-export function createBoats(scene: Scene, ground: Ground, models: Models) {
+export function createBoats(scene: Scene, ground: Ground, models: Models, areaKm2 = 8) {
+  const count = Math.round(Math.min(MAX_BOATS, Math.max(MIN_BOATS, areaKm2 * PER_KM2)));
   const root = new TransformNode("boats", scene);
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -26,7 +27,7 @@ export function createBoats(scene: Scene, ground: Ground, models: Models) {
   // start on random deep bed vertices
   const deep: number[] = [];
   for (let i = 0; i < ground.pos.length; i += 3) if (ground.pos[i + 1] < -8) deep.push(i);
-  const boats = Array.from({ length: deep.length ? BOATS : 0 }, () => {
+  const boats = Array.from({ length: deep.length ? count : 0 }, () => {
     const i = deep[Math.floor(rnd() * deep.length)];
     return { x: ground.pos[i], n: ground.pos[i + 2], yaw: rnd() * 6.28, speed: 2 + 1.5 * rnd(), tx: NaN, tn: NaN, phase: rnd() * 6.28 };
   });

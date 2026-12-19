@@ -124,7 +124,7 @@ The models dress the scene and carry no data:
 - **Vegetation:** trees in OSM woodland and at OSM single-tree points, with species picked at random and willows and alders near the water. Hazel grows in OSM scrub and reed in OSM reed beds. Trees from 650 m to 1.2 km use simplified copies (`*-lod.glb`, made by `pipeline.sh` with meshoptimizer's gltfpack); farther vegetation stays cones.
 - **Shore:** boathouses on their OSM footprints, piers, benches, bollards, buoys, bathing-spot flags and wrecks.
 - **Lake bed:** rocks and water plants scattered at random near the camera. No survey maps them; the plants follow typical depth ranges.
-- **Boats:** 30 dinghies sail at random under one fixed south-westerly wind, not real traffic.
+- **Boats:** dinghies (4 per km² of water, 8 to 120) sail at random under one fixed south-westerly wind, not real traffic.
 
 <br>
 <p align="center"><img src="docs/assets/separator.svg" width="800" alt=""></p>

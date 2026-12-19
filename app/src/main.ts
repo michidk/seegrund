@@ -105,7 +105,7 @@ async function start() {
   const osm = createOsm(scene, lake.osm, ground, models);
   const shore = createShore(scene, lake.osm, ground, osm.root, models);
   const lakebed = models && createLakebed(scene, ground, models);
-  const boats = models && createBoats(scene, ground, models);
+  const boats = models && createBoats(scene, ground, models, entry.area_km2);
   water.reflect(sky.sky, ...(terrain.getChildMeshes() as AbstractMesh[]), ...osm.meshes, ...shore.meshes);
   sky.transparentToSun(water.mesh);
   const shadow = createDiverShadow(scene, sky.sun, sky.sunDir, [...bed.meshes, ...(terrain.getChildMeshes() as AbstractMesh[])]);
