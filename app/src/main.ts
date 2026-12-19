@@ -184,8 +184,10 @@ async function start() {
     else orbit.detachControl();
     player.setActive(!isOrbit);
     player.fly = v === "fp";
-    // free camera: the map stays on the whole lake and a click there moves the camera, keeping its height and view
-    map.teleport = v === "fp" ? (x, n) => { player.pos.x = x; player.pos.z = n; map.breakTrack(); } : null;
+    // a map click moves there: the free camera keeps its height, the diver stands on the bed (clicks on land are
+    // ignored); both keep their view
+    map.teleport = v === "fp" ? (x, n) => { player.pos.x = x; player.pos.z = n; map.breakTrack(); }
+      : (x, n) => { if (ground.bed(x, n) === null) return; const p = player.pitch; player.place(x, n, player.headingDeg); player.pitch = p; };
     bedFx.caustics = isOrbit ? 0 : 1;
     if (isOrbit) wrap.classList.remove("under");
     else if (!spawned) { spawned = true; (v === "fp" ? spawnFly : spawn)(); }

@@ -1,19 +1,16 @@
 import type { LakeMesh } from "./data";
 import type { Ground } from "./ground";
 
-const SPANS = [0, 2000, 400]; // metres across; 0 = the whole lake (the default)
-
-/** North-up map of the lake with shoreline, contour lines, the track swum so far and the heading. A click cycles the zoom,
- * or, while teleport is set, moves there on the whole-lake map. */
+/** North-up map of the whole lake with shoreline, contour lines, the track swum so far and the heading.
+ * A click calls teleport with the point clicked. */
 export class MiniMap {
   /** Points as [east, north]; null marks a jump, where the line breaks. */
   private track: (number[] | null)[] = [];
-  private zoom = 0;
   private ctx: CanvasRenderingContext2D;
   private boxes: number[][];
-  /** Set when the zoom changed and the map should be redrawn at once. */
+  /** Set when the map should be redrawn at once (after a teleport). */
   dirty = true;
-  /** When set (the free camera), the map stays on the whole lake and a click calls this with the point clicked. */
+  /** Called with the point clicked, in local metres. */
   teleport: ((x: number, n: number) => void) | null = null;
   private view = [0, 0, 1];
 
@@ -25,10 +22,8 @@ export class MiniMap {
   ) {
     this.ctx = canvas.getContext("2d")!;
     canvas.onclick = (e) => {
-      if (this.teleport) {
-        const r = canvas.getBoundingClientRect(), [cx, cn, k] = this.view, S = canvas.width;
-        this.teleport(cx + (((e.clientX - r.left) / r.width) * S - S / 2) / k, cn - (((e.clientY - r.top) / r.height) * S - S / 2) / k);
-      } else this.zoom = (this.zoom + 1) % SPANS.length;
+      const r = canvas.getBoundingClientRect(), [cx, cn, k] = this.view, S = canvas.width;
+      this.teleport?.(cx + (((e.clientX - r.left) / r.width) * S - S / 2) / k, cn - (((e.clientY - r.top) / r.height) * S - S / 2) / k);
       this.dirty = true;
     };
     this.boxes = lake.contours.map((c) => {
@@ -51,8 +46,8 @@ export class MiniMap {
     }
     this.dirty = false;
     const g = this.ctx, S = this.canvas.width, D = this.lake, { min, max } = this.ground;
-    const fixed = this.teleport ? 0 : SPANS[this.zoom], span = fixed || Math.max(max[0] - min[0], max[1] - min[1]) * 1.12, k = S / span, half = span / 2;
-    const cx = fixed ? x : (min[0] + max[0]) / 2, cn = fixed ? n : (min[1] + max[1]) / 2;
+    const span = Math.max(max[0] - min[0], max[1] - min[1]) * 1.12, k = S / span, half = span / 2;
+    const cx = (min[0] + max[0]) / 2, cn = (min[1] + max[1]) / 2;
     this.view = [cx, cn, k];
     const X = (e: number) => (e - cx) * k + S / 2, Y = (nn: number) => (cn - nn) * k + S / 2;
     const path = (pts: number[][], close = false) => {
