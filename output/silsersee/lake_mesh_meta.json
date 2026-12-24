@@ -1,0 +1,40 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  556100.0,
+  5141000.0
+ ],
+ "water_level_nhn": 1796.5,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  1730.0,
+  1740.0,
+  1750.0,
+  1760.0,
+  1770.0,
+  1780.0,
+  1790.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.04,
+ "name": "Silsersee",
+ "vertices": 29225,
+ "faces": 56380,
+ "flat_faces": 0,
+ "inferred_faces": 11490,
+ "overspan_faces": 11490,
+ "source": "swisstopo swissBATHY3D Silsersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 150); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   9.703849161045408,
+   46.40658013928908
+  ],
+  [
+   9.755132485398677,
+   46.43478044845939
+  ]
+ ]
+}
