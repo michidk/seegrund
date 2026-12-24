@@ -1,0 +1,48 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  335600.0,
+  5196200.0
+ ],
+ "water_level_nhn": 429.3,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0,
+  410.0,
+  420.0
+ ],
+ "grid_m": 6,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Lac de Neuch\u00e2tel",
+ "vertices": 148500,
+ "faces": 287920,
+ "flat_faces": 0,
+ "inferred_faces": 23445,
+ "overspan_faces": 23445,
+ "source": "swisstopo swissBATHY3D Lac de Neuch\u00e2tel (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 84); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   6.635147219913431,
+   46.78429905369211
+  ],
+  [
+   7.049041171884831,
+   47.012546847026414
+  ]
+ ]
+}
