@@ -1,0 +1,38 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  440300.0,
+  5190800.0
+ ],
+ "water_level_nhn": 469.2,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  420.0,
+  430.0,
+  440.0,
+  450.0,
+  460.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Sarnersee",
+ "vertices": 16797,
+ "faces": 31188,
+ "flat_faces": 0,
+ "inferred_faces": 8452,
+ "overspan_faces": 8452,
+ "source": "swisstopo swissBATHY3D Sarnersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 107); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.188908698863466,
+   46.84530417324262
+  ],
+  [
+   8.244322529635042,
+   46.889959440787955
+  ]
+ ]
+}
