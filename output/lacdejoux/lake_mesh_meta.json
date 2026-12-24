@@ -1,0 +1,36 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  292300.0,
+  5168700.0
+ ],
+ "water_level_nhn": 1004.1,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  970.0,
+  980.0,
+  990.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Lac de Joux",
+ "vertices": 19578,
+ "faces": 36457,
+ "flat_faces": 0,
+ "inferred_faces": 7366,
+ "overspan_faces": 7366,
+ "source": "swisstopo swissBATHY3D Lac de Joux (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 22); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   6.241326806813439,
+   46.61123462705772
+  ],
+  [
+   6.330748819907963,
+   46.66803910757492
+  ]
+ ]
+}
