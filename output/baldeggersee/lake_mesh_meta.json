@@ -1,0 +1,39 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  443900.0,
+  5227400.0
+ ],
+ "water_level_nhn": 463.2,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  400.0,
+  410.0,
+  420.0,
+  430.0,
+  440.0,
+  450.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Baldeggersee",
+ "vertices": 12387,
+ "faces": 22801,
+ "flat_faces": 0,
+ "inferred_faces": 7121,
+ "overspan_faces": 7121,
+ "source": "swisstopo swissBATHY3D Baldeggersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 85); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.243565157587486,
+   47.17733450219141
+  ],
+  [
+   8.276448605504223,
+   47.21761353930821
+  ]
+ ]
+}

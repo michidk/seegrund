@@ -1,0 +1,39 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  436100.0,
+  5183100.0
+ ],
+ "water_level_nhn": 688.0,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  630.0,
+  640.0,
+  650.0,
+  660.0,
+  670.0,
+  680.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Lungerersee",
+ "vertices": 15055,
+ "faces": 28668,
+ "flat_faces": 0,
+ "inferred_faces": 7054,
+ "overspan_faces": 7054,
+ "source": "swisstopo swissBATHY3D Lungerersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 103); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.14993748130344,
+   46.782767590560745
+  ],
+  [
+   8.175523964340664,
+   46.81336908433158
+  ]
+ ]
+}

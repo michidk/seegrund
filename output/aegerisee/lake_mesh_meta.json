@@ -1,0 +1,40 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  470900.0,
+  5218600.0
+ ],
+ "water_level_nhn": 724.1,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  650.0,
+  660.0,
+  670.0,
+  680.0,
+  690.0,
+  700.0,
+  710.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "\u00c4gerisee",
+ "vertices": 24394,
+ "faces": 46334,
+ "flat_faces": 0,
+ "inferred_faces": 6827,
+ "overspan_faces": 6827,
+ "source": "swisstopo swissBATHY3D \u00c4gerisee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 116); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.588918235197344,
+   47.101709003587224
+  ],
+  [
+   8.642978857692594,
+   47.13844521187342
+  ]
+ ]
+}

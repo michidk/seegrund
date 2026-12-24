@@ -1,0 +1,37 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  354100.0,
+  5199300.0
+ ],
+ "water_level_nhn": 429.3,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  390.0,
+  400.0,
+  410.0,
+  420.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Murtensee",
+ "vertices": 14906,
+ "faces": 26016,
+ "flat_faces": 0,
+ "inferred_faces": 9407,
+ "overspan_faces": 9407,
+ "source": "swisstopo swissBATHY3D Murtensee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 123); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   7.033986968750912,
+   46.9041389688299
+  ],
+  [
+   7.13342744302558,
+   46.95807284441843
+  ]
+ ]
+}

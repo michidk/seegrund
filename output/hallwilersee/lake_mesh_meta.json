@@ -1,0 +1,37 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  440700.0,
+  5236800.0
+ ],
+ "water_level_nhn": 448.7,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  410.0,
+  420.0,
+  430.0,
+  440.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Hallwilersee",
+ "vertices": 12689,
+ "faces": 22802,
+ "flat_faces": 0,
+ "inferred_faces": 8052,
+ "overspan_faces": 8052,
+ "source": "swisstopo swissBATHY3D Hallwilersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 90); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.199264153885911,
+   47.245364353264605
+  ],
+  [
+   8.232382655328532,
+   47.31951212949089
+  ]
+ ]
+}
