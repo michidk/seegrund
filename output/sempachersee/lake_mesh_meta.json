@@ -1,0 +1,41 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  436100.0,
+  5221700.0
+ ],
+ "water_level_nhn": 503.8,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  420.0,
+  430.0,
+  440.0,
+  450.0,
+  460.0,
+  470.0,
+  480.0,
+  490.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Sempachersee",
+ "vertices": 24441,
+ "faces": 45881,
+ "flat_faces": 0,
+ "inferred_faces": 10028,
+ "overspan_faces": 10028,
+ "source": "swisstopo swissBATHY3D Sempachersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 87); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.122094060383965,
+   47.11742659481895
+  ],
+  [
+   8.191361000530165,
+   47.17435942497362
+  ]
+ ]
+}
