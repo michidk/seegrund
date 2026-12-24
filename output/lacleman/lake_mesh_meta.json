@@ -1,0 +1,63 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  310500.0,
+  5137600.0
+ ],
+ "water_level_nhn": 372.1,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  120.0,
+  130.0,
+  140.0,
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0,
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  260.0,
+  270.0,
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0
+ ],
+ "grid_m": 8,
+ "max_error_m": 1.72,
+ "unsurveyed_km2": 0.67,
+ "name": "Lac L\u00e9man",
+ "vertices": 149554,
+ "faces": 290347,
+ "flat_faces": 0,
+ "inferred_faces": 33436,
+ "overspan_faces": 33436,
+ "source": "swisstopo swissBATHY3D Lac L\u00e9man (2 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 24); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   6.148126760843664,
+   46.20414869519569
+  ],
+  [
+   6.926503695369913,
+   46.52511343163785
+  ]
+ ]
+}
