@@ -1,0 +1,58 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  534000.0,
+  5273400.0
+ ],
+ "water_level_nhn": 395.6,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0,
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  260.0,
+  270.0,
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0
+ ],
+ "grid_m": 9,
+ "max_error_m": 0.98,
+ "unsurveyed_km2": 0.1,
+ "name": "Bodensee",
+ "vertices": 149517,
+ "faces": 288652,
+ "flat_faces": 0,
+ "inferred_faces": 27331,
+ "overspan_faces": 27331,
+ "source": "swisstopo swissBATHY3D Bodensee (3 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 124); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   9.148557510035841,
+   47.47908097219278
+  ],
+  [
+   9.757105172655908,
+   47.745588066554326
+  ]
+ ]
+}
