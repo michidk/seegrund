@@ -1,0 +1,54 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  402800.0,
+  5172700.0
+ ],
+ "water_level_nhn": 557.7,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0,
+  410.0,
+  420.0,
+  430.0,
+  440.0,
+  450.0,
+  460.0,
+  470.0,
+  480.0,
+  490.0,
+  500.0,
+  510.0,
+  520.0,
+  530.0,
+  540.0,
+  550.0
+ ],
+ "grid_m": 3,
+ "max_error_m": 0.72,
+ "unsurveyed_km2": 0.0,
+ "name": "Thunersee",
+ "vertices": 149596,
+ "faces": 292494,
+ "flat_faces": 0,
+ "inferred_faces": 17485,
+ "overspan_faces": 17485,
+ "source": "swisstopo swissBATHY3D Thunersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 64); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   7.627614002644873,
+   46.65290119858681
+  ],
+  [
+   7.829225772571596,
+   46.74853196635434
+  ]
+ ]
+}
