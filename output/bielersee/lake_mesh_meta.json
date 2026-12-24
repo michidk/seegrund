@@ -1,0 +1,40 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  359900.0,
+  5216300.0
+ ],
+ "water_level_nhn": 429.3,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0,
+  410.0,
+  420.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Bielersee",
+ "vertices": 52573,
+ "faces": 95236,
+ "flat_faces": 0,
+ "inferred_faces": 24552,
+ "overspan_faces": 24552,
+ "source": "swisstopo swissBATHY3D Bielersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 83); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   7.073090427618634,
+   47.03679729539877
+  ],
+  [
+   7.235965446226065,
+   47.13470068477129
+  ]
+ ]
+}
