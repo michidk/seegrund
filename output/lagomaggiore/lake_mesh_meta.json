@@ -1,0 +1,62 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  482900.0,
+  5105500.0
+ ],
+ "water_level_nhn": 193.4,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  -100.0,
+  -90.0,
+  -80.0,
+  -70.0,
+  -60.0,
+  -50.0,
+  -40.0,
+  -30.0,
+  -20.0,
+  -10.0,
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  120.0,
+  130.0,
+  140.0,
+  150.0,
+  160.0,
+  170.0,
+  180.0
+ ],
+ "grid_m": 10,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.68,
+ "name": "Lago Maggiore",
+ "vertices": 106987,
+ "faces": 211975,
+ "flat_faces": 0,
+ "inferred_faces": 16654,
+ "overspan_faces": 16654,
+ "source": "swisstopo swissBATHY3D Lago Maggiore (2 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 18); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.691263665863362,
+   46.02577589813291
+  ],
+  [
+   8.865642310529662,
+   46.179982177233825
+  ]
+ ]
+}
