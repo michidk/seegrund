@@ -1,0 +1,54 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  458300.0,
+  5203700.0
+ ],
+ "water_level_nhn": 433.6,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  260.0,
+  270.0,
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0,
+  410.0,
+  420.0
+ ],
+ "grid_m": 4,
+ "max_error_m": 1.42,
+ "unsurveyed_km2": 0.0,
+ "name": "Vierwaldst\u00e4ttersee",
+ "vertices": 149231,
+ "faces": 284890,
+ "flat_faces": 0,
+ "inferred_faces": 35513,
+ "overspan_faces": 35513,
+ "source": "swisstopo swissBATHY3D Vierwaldst\u00e4ttersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 93); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.279761771394933,
+   46.88705354717809
+  ],
+  [
+   8.623589253603745,
+   47.082899598555066
+  ]
+ ]
+}
