@@ -27,7 +27,11 @@ x0,y0=T['x0'],T['y0'];x1,y1=x0+(T['nx']-1)*T['dx'],y0+(T['ny']-1)*T['dx']  # loc
 inv=Transformer.from_crs(C['crs'],'EPSG:4326',always_xy=True);fwd=Transformer.from_crs('EPSG:4326',C['crs'],always_xy=True)
 w,s=inv.transform(x0+o[0],y0+o[1]);e,n=inv.transform(x1+o[0],y1+o[1])
 B=f'({s},{w},{n},{e})'
-q=(f'[out:json][timeout:180];(way{B}[building];node{B}[natural=tree];way{B}[landuse=forest];way{B}[natural=wood];way{B}[natural=scrub];rel{B}[landuse=forest];rel{B}[natural=wood];rel{B}[natural=scrub];way{B}[wetland=reedbed];'
+lake=Polygon(L['shore'],L.get('islands',[]));shoreline=lake.boundary;grid=box(x0,y0,x1,y1)
+if 'osm_shore_km' in C:  # big lakes: only the land within this distance of the shore, so the query and the file stay small
+  near=lake.buffer(C['osm_shore_km']*1000,quad_segs=2).simplify(100);grid=grid.intersection(near);shapely.prepare(grid)
+  B='(poly:"'+' '.join(f'{la:.5f} {lo:.5f}' for lo,la in (inv.transform(x+o[0],y+o[1]) for x,y in near.exterior.coords[:-1]))+'")'
+q=(f'[out:json][timeout:600];(way{B}[building];node{B}[natural=tree];way{B}[landuse=forest];way{B}[natural=wood];way{B}[natural=scrub];rel{B}[landuse=forest];rel{B}[natural=wood];rel{B}[natural=scrub];way{B}[wetland=reedbed];'
    f'way{B}[man_made=pier];nwr{B}["seamark:type"~"buoy"];nwr{B}[leisure=slipway];nwr{B}[mooring];'
    f'nwr{B}[leisure~"^(bathing_place|swimming_area|beach_resort)$"];node{B}[amenity=bench];nwr{B}[historic=wreck];);out geom;')
 def fetch():
@@ -35,16 +39,15 @@ def fetch():
     for url in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
       try:
         r=urllib.request.Request(url,data=urllib.parse.urlencode({'data':q}).encode(),headers={'User-Agent':'lake-viewer-pipeline/1.0'})
-        with urllib.request.urlopen(r,timeout=200) as f:return json.load(f)
+        with urllib.request.urlopen(r,timeout=620) as f:return json.load(f)
       except Exception as ex:print('retry',url,ex)
     time.sleep(2**i)
   raise SystemExit('Overpass unavailable')
 loc=lambda lon,lat:(lambda x,y:(round(x-o[0],1),round(y-o[1],1)))(*fwd.transform(lon,lat))
-inside=lambda p:x0<=p[0]<=x1 and y0<=p[1]<=y1
+inside=(lambda p:shapely.contains_xy(grid,*p)) if 'osm_shore_km' in C else (lambda p:x0<=p[0]<=x1 and y0<=p[1]<=y1)
 def num(v):
   try:return float(str(v).split()[0].replace(',','.'))
   except Exception:return None
-lake=Polygon(L['shore'],L.get('islands',[]));shoreline=lake.boundary;grid=box(x0,y0,x1,y1)
 AREAS=('wood','scrub','reed')
 def multipolygon(el):  # outer rings minus inner rings, from the member ways' geometry
   rings=lambda role:list(polygonize([LineString([loc(g['lon'],g['lat']) for g in m['geometry']]) for m in el.get('members',[]) if m.get('role')==role and len(m.get('geometry') or [])>1]))

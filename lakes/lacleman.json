@@ -1,0 +1,49 @@
+{
+  "name": "Lac Léman",
+  "slug": "lacleman",
+  "crs": "EPSG:25832",
+  "bbox_wgs84": [
+    6.1224,
+    46.1969,
+    6.9334,
+    46.5272
+  ],
+  "water_level_nhn": 372.1,
+  "water_level_source": "swisstopo height service (swissALTI3D) on the lake surface at E 2519644 N 1135031: 372.1 m (LN02, Swiss national levelling, not NHN); not a gauge reading",
+  "bathy": {
+    "url": "https://data.geo.admin.ch/ch.swisstopo.swissbathy3d/swissbathy3d_lacleman/swissbathy3d_lacleman_2056_5728.esriasciigrid.zip",
+    "file": "source/swissbathy3d/lacleman.zip",
+    "crs": "EPSG:2056",
+    "height_ref": "LN02",
+    "cell_m": 8,
+    "max_error_m": 0.5,
+    "contour_step_m": 10,
+    "source": "swisstopo swissBATHY3D Lac Léman (2 m grid), heights LN02, free use with source credit"
+  },
+  "shoreline": {
+    "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bafu.vec25-seen/24?sr=2056&geometryFormat=geojson&returnGeometry=true",
+    "file": "source/swiss/lacleman_vec25.json",
+    "source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 24); faces touching it without survey values are inferred"
+  },
+  "terrain": {
+    "product": "swissalti3d",
+    "source": "swisstopo swissALTI3D 2 m (LN02, m above sea level), newest year per tile, averaged to 5 m in EPSG:25832; free use with source credit",
+    "tile_km": 1,
+    "stac": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items",
+    "margin_km": 2,
+    "step_m": 20,
+    "decimate_full": 2,
+    "decimate_embed": 6
+  },
+  "imagery": {
+    "wms": "https://wms.geo.admin.ch/",
+    "layer": "ch.swisstopo.swissimage",
+    "m_per_px_full": 6,
+    "tile_m": 6000,
+    "m_per_px_embed": 33,
+    "m_per_px_water": 30,
+    "local_tiles": false
+  },
+  "attribution": "swisstopo (swissBATHY3D, swissALTI3D, SWISSIMAGE), BAFU (Vector25 lakes); free use with source credit",
+  "osm_shore_km": 1.5
+}

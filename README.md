@@ -5,7 +5,7 @@
 <h1 align="center">Seegrund</h1>
 
 <p align="center">
-  <b>Walk, fly and dive through the beds of 22 Bavarian lakes and one Swiss lake, built only from official open survey data.</b><br>
+  <b>Walk, fly and dive through the beds of 22 Bavarian and 22 Swiss lakes, built only from official open survey data.</b><br>
   Lake-bed contours, laser-scanned terrain and aerial photos become a browser 3D scene that keeps measured and inferred depths apart.
 </p>
 
@@ -103,9 +103,36 @@ Depth is the water level minus the deepest contour line on the map, so the real 
 | Seehamer See | 652.8 | 13 m | 10 m |
 | Riegsee | 655.4 | 5 m | one contour |
 
-**Zugersee (Swiss pilot)** is the one lake built from a measured survey instead of contour lines: swisstopo's swissBATHY3D, a 1 m sonar and laser grid, averaged to 2 m and simplified to within 0.5 m. Water level 413.7 m (Swiss levelling LN02, not NHN), deepest point 198 m, 99.8 % of the bed area measured; the rest (0.08 km²) is a thin strip at the shoreline and a few holes, filled linearly. Its land is swissALTI3D, its photos SWISSIMAGE and its shoreline the Vector25 lake polygon.
-
 Riegsee has a single contour line, so most of its bed is an inferred shelf. Land without DGM5 data (Austria, at Eibsee and Alpsee) is left open rather than filled.
+
+### Swiss lakes
+
+The 22 Swiss lakes are built from a measured survey instead of contour lines: swisstopo's swissBATHY3D, a 1 to 3 m sonar and laser grid, averaged to the grid below and simplified with Delatin to at most about 300,000 triangles, which sets the largest vertical error. Heights are in the Swiss levelling system (LN02), not NHN. Water levels come from swisstopo's height service on the lake surface (swissALTI3D), not from gauges. Cells without a survey value are filled with a straight slope from the shoreline and counted as inferred; cells more than 150 m from any survey value get no bed, which leaves out the Zürichsee Obersee (3.8 km², not surveyed). Lago Maggiore and Bodensee use the Vector25 polygon; Maggiore's is the Swiss part only, and Bodensee's is the main lake without the Untersee.
+
+| Lake | Water level (m LN02) | Deepest point | Bed area measured | Grid / max. error |
+| --- | ---: | ---: | ---: | ---: |
+| Lac Léman | 372.1 | 310 m | 98.4 % | 8 m / 1.72 m |
+| Lago Maggiore | 193.4 | 301 m | 95.5 % | 10 m / 0.5 m |
+| Brienzersee | 563.7 | 256 m | 99.8 % | 2 m / 0.98 m |
+| Bodensee | 395.6 | 251 m | 99.2 % | 9 m / 0.98 m |
+| Thunersee | 557.7 | 216 m | 99.7 % | 3 m / 0.72 m |
+| Vierwaldstättersee | 433.6 | 214 m | 99.5 % | 4 m / 1.42 m |
+| Zugersee | 413.7 | 198 m | 99.8 % | 2 m / 0.5 m |
+| Lac de Neuchâtel | 429.3 | 150 m | 99.7 % | 6 m / 0.5 m |
+| Walensee | 419.8 | 144 m | 96.3 % | 2 m / 0.5 m |
+| Zürichsee | 405.9 | 136 m | 92.5 % | 4 m / 0.5 m |
+| Sempachersee | 503.8 | 86 m | 99.3 % | 2 m / 0.5 m |
+| Ägerisee | 724.1 | 83 m | 99.6 % | 2 m / 0.5 m |
+| Silvaplanersee | 1790.6 | 77 m | 93.2 % | 2 m / 0.5 m |
+| Bielersee | 429.3 | 74 m | 99.8 % | 2 m / 0.5 m |
+| Silsersee | 1796.5 | 70 m | 90.7 % | 2 m / 0.5 m |
+| Lungerersee | 688.0 | 67 m | 95.6 % | 2 m / 0.5 m |
+| Baldeggersee | 463.2 | 66 m | 98.8 % | 2 m / 0.5 m |
+| Sarnersee | 469.2 | 50 m | 98.0 % | 2 m / 0.5 m |
+| Hallwilersee | 448.7 | 46 m | 98.6 % | 2 m / 0.5 m |
+| Murtensee | 429.3 | 45 m | 99.9 % | 2 m / 0.5 m |
+| Lac de Joux | 1004.1 | 34 m | 99.7 % | 2 m / 0.5 m |
+| Rotsee | 419.4 | 16 m | 88.2 % | 2 m / 0.5 m |
 
 ## Sources
 
@@ -117,7 +144,7 @@ All map data is from the Bayerische Vermessungsverwaltung under CC BY 4.0.
 | Shoreline | DTK50 Vektor `dtk50_flaeche`, class `Binnensee*` | Clips the bed, cuts the lake out of the land grid, draws the water surface. Never an elevation sample. |
 | Land | DGM5 XYZ tiles (`download1.bayernwolke.de/a/dgm/dgm5xyz/{E}_{N}.zip`), DHHN2016 | 5 m laser-scan terrain with the lake area blanked. |
 | Imagery | DOP40 WMS `geoservices.bayern.de/od/wms/dop/v1/dop40`, layer `by_dop40c` | Orthophoto draped on the land and the water surface, fetched by the viewer at runtime (one 2 km tile at a time); `app.json` holds the request URL. |
-| Zugersee | swissBATHY3D (STAC `ch.swisstopo.swissbathy3d`), swissALTI3D 2 m (STAC `ch.swisstopo.swissalti3d`), SWISSIMAGE WMS `wms.geo.admin.ch`, Vector25 lakes `ch.bafu.vec25-seen`; swisstopo and BAFU, free use with source credit | The same four layers for the Swiss pilot, built by `build_lake_grid.py`. |
+| Swiss lakes | swissBATHY3D (STAC `ch.swisstopo.swissbathy3d`), swissALTI3D 2 m (STAC `ch.swisstopo.swissalti3d`), SWISSIMAGE WMS `wms.geo.admin.ch`, Vector25 lakes `ch.bafu.vec25-seen`; swisstopo and BAFU, free use with source credit | The same four layers for the Swiss lakes; the bed is built by `build_lake_grid.py`. Land outside Switzerland (France, Germany, Italy, Austria) has no swissALTI3D tiles and is left open. |
 | Places | OpenStreetMap via Overpass (`build_pois.py`), ODbL, © OpenStreetMap contributors; icons from Tabler Icons (MIT) | Towns, peaks, marinas, ferry piers, viewpoints, castles, stations and dive sites as labelled icons. Not an elevation source. |
 | Models | Sticks & Clay project "Starnberger See Lakeside Vegetation", GLB files in `assets/models/` | Decoration only, described below. |
 
@@ -178,4 +205,4 @@ For another Swiss lake, copy `lakes/zugersee.json` and change the swissBATHY3D z
 
 ## Attribution
 
-Any published output must credit "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de" (DTK50 Vektor, DGM5, DOP40, CC BY 4.0) and "© OpenStreetMap contributors" (ODbL). Zugersee adds "swisstopo" (swissBATHY3D, swissALTI3D, SWISSIMAGE) and "BAFU" (Vector25 lakes).
+Any published output must credit "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de" (DTK50 Vektor, DGM5, DOP40, CC BY 4.0) and "© OpenStreetMap contributors" (ODbL). The Swiss lakes add "swisstopo" (swissBATHY3D, swissALTI3D, SWISSIMAGE) and "BAFU" (Vector25 lakes).

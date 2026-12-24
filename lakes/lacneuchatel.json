@@ -1,0 +1,49 @@
+{
+  "name": "Lac de Neuchâtel",
+  "slug": "lacneuchatel",
+  "crs": "EPSG:25832",
+  "bbox_wgs84": [
+    6.6227,
+    46.7773,
+    7.072,
+    47.0494
+  ],
+  "water_level_nhn": 429.3,
+  "water_level_source": "swisstopo height service (swissALTI3D) on the lake surface at E 2554433 N 1194303: 429.3 m (LN02, Swiss national levelling, not NHN); not a gauge reading",
+  "bathy": {
+    "url": "https://data.geo.admin.ch/ch.swisstopo.swissbathy3d/swissbathy3d_lacneuchatel/swissbathy3d_lacneuchatel_2056_5728.esriasciigrid.zip",
+    "file": "source/swissbathy3d/lacneuchatel.zip",
+    "crs": "EPSG:2056",
+    "height_ref": "LN02",
+    "cell_m": 6,
+    "max_error_m": 0.5,
+    "contour_step_m": 10,
+    "source": "swisstopo swissBATHY3D Lac de Neuchâtel (1 m grid), heights LN02, free use with source credit"
+  },
+  "shoreline": {
+    "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bafu.vec25-seen/84?sr=2056&geometryFormat=geojson&returnGeometry=true",
+    "file": "source/swiss/lacneuchatel_vec25.json",
+    "source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 84); faces touching it without survey values are inferred"
+  },
+  "terrain": {
+    "product": "swissalti3d",
+    "source": "swisstopo swissALTI3D 2 m (LN02, m above sea level), newest year per tile, averaged to 5 m in EPSG:25832; free use with source credit",
+    "tile_km": 1,
+    "stac": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items",
+    "margin_km": 2,
+    "step_m": 10,
+    "decimate_full": 2,
+    "decimate_embed": 12
+  },
+  "imagery": {
+    "wms": "https://wms.geo.admin.ch/",
+    "layer": "ch.swisstopo.swissimage",
+    "m_per_px_full": 4,
+    "tile_m": 4000,
+    "m_per_px_embed": 19,
+    "m_per_px_water": 16,
+    "local_tiles": false
+  },
+  "attribution": "swisstopo (swissBATHY3D, swissALTI3D, SWISSIMAGE), BAFU (Vector25 lakes); free use with source credit",
+  "osm_shore_km": 1.5
+}

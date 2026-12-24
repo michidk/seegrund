@@ -10,9 +10,12 @@ L=json.load(open(OUT+'lake_mesh.json'));I=C['imagery'];T=json.load(open(OUT+'ter
 # image origin = first terrain vertex (cell centre), so texture, mask and mesh align exactly
 x0=T['x0']+o[0];y0=T['y0']+o[1];W=T['nx']*T['dx'];H=T['ny']*T['dx']
 def getmap(bbox,w,h):
-  r=requests.get(I['wms'],params=dict(SERVICE='WMS',VERSION='1.1.1',REQUEST='GetMap',LAYERS=I['layer'],STYLES='',SRS=C['crs'],BBOX=','.join(map(str,bbox)),WIDTH=w,HEIGHT=h,FORMAT='image/jpeg'),timeout=180);r.raise_for_status();return Image.open(BytesIO(r.content)).convert('RGB')
+  for i in range(3):  # big single images time out now and then (504)
+    r=requests.get(I['wms'],params=dict(SERVICE='WMS',VERSION='1.1.1',REQUEST='GetMap',LAYERS=I['layer'],STYLES='',SRS=C['crs'],BBOX=','.join(map(str,bbox)),WIDTH=w,HEIGHT=h,FORMAT='image/jpeg'),timeout=180)
+    if r.status_code<500:break
+  r.raise_for_status();return Image.open(BytesIO(r.content)).convert('RGB')
 tm=I['tile_m'];cols=math.ceil(W/tm);rows=math.ceil(H/tm);px=round(tm/I['m_per_px_full']);os.makedirs(OUT+'tex',exist_ok=True)
-for c in range(cols):
+for c in range(cols if I.get('local_tiles',True) else 0):  # local copies only serve the older pages; the app loads tiles from the WMS
   for r in range(rows):
     f=OUT+f'tex/{c}_{r}.jpg'
     if os.path.exists(f):continue

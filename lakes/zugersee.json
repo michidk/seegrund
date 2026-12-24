@@ -2,7 +2,12 @@
   "name": "Zugersee",
   "slug": "zugersee",
   "crs": "EPSG:25832",
-  "bbox_wgs84": [8.43, 47.05, 8.54, 47.19],
+  "bbox_wgs84": [
+    8.43,
+    47.05,
+    8.54,
+    47.19
+  ],
   "water_level_nhn": 413.7,
   "water_level_source": "swissALTI3D mean over the Vector25 lake polygon 413.72 m (LN02, Swiss national levelling, not NHN); not a gauge reading",
   "bathy": {
@@ -35,7 +40,8 @@
     "layer": "ch.swisstopo.swissimage",
     "m_per_px_full": 2,
     "tile_m": 2000,
-    "m_per_px_embed": 16
+    "m_per_px_embed": 16,
+    "m_per_px_water": 7
   },
   "attribution": "swisstopo (swissBATHY3D, swissALTI3D, SWISSIMAGE), BAFU (Vector25 lakes); free use with source credit"
 }
