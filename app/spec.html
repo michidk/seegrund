@@ -4,13 +4,13 @@
 <header class="top"><a class="home" href="./">Seegrund</a><nav><a href="./">Viewer</a><a href="data.html">Raw data</a><a href="spec.html" aria-current="page">Data spec</a></nav></header>
 <main class="doc">
 <h1>Data spec</h1>
-<p class="lead">The lake-bed data: one file per lake, <code>&lt;slug&gt;/lake_mesh.json</code>, built only from the official depth contours and shoreline. Everything else the viewer loads (land heights, imagery, OpenStreetMap objects) is scenery from its own source and not specified here.</p>
+<p class="lead">The lake-bed data: one file per lake, <code>&lt;slug&gt;/lake_mesh.json</code>, built only from official sources: the depth contours and shoreline of the Bavarian map, or for Swiss lakes a measured survey grid. Everything else the viewer loads (land heights, imagery, OpenStreetMap objects) is scenery from its own source and not specified here.</p>
 
 <h2 id="conventions">Conventions</h2>
 <ul>
   <li><b>Horizontal coordinates</b> are local metres: ETRS89 / UTM zone 32N (<code>EPSG:25832</code>) minus the lake's <code>meta.origin</code>. <code>x</code> is east, <code>y</code> is north.</li>
-  <li><b>Elevations</b> are metres above German standard sea level (NHN, height system DHHN2016), written m NHN.</li>
-  <li><b>Water level</b> (<code>meta.water_level_nhn</code>) is the mean DGM5 laser-scan height over the lake polygon, not a gauge reading. Depth = water level − elevation.</li>
+  <li><b>Elevations</b> are metres above German standard sea level (NHN, height system DHHN2016), written m NHN. Swiss lakes use the Swiss levelling system instead (LN02, given in <code>meta.height_ref</code>); the field names keep <code>nhn</code>.</li>
+  <li><b>Water level</b> (<code>meta.water_level_nhn</code>) is the mean laser-scan height over the lake polygon (DGM5 in Bavaria, swissALTI3D in Switzerland), not a gauge reading. Depth = water level − elevation.</li>
 </ul>
 
 <h2 id="source">Source</h2>
@@ -19,6 +19,7 @@
   <li><b>Depth contours:</b> the underwater contour lines, inside the lake's bounding box and touching the lake polygon. In the source these are the lines table <code>dtk50_linie</code> with class <code>klasse LIKE 'Hoehenlinie%Gewaesser%'</code> (contour line, water), elevation in the column <code>hoehe</code> (height). Short broken scraps squeezed against a line of another level are dropped.</li>
   <li><b>Shoreline:</b> the largest lake polygon in the box, from the areas table <code>dtk50_flaeche</code> with class <code>klasse LIKE 'Binnensee%'</code> (inland lake). It enters the mesh as a ring at water level.</li>
 </ul>
+<p><b>Swiss lakes</b> (<code>meta.measured</code> is true) come from a sonar and laser survey instead: swisstopo's <a href="https://www.swisstopo.admin.ch/en/height-model-swissbathy3d">swissBATHY3D</a>, a 1 m elevation grid in the Swiss coordinate system (LV95). It is averaged to <code>meta.grid_m</code>, simplified with Delatin so no point is off by more than <code>meta.max_error_m</code>, and the corners are converted to <code>EPSG:25832</code>. The shoreline is the lake polygon of the Federal Office for the Environment from swisstopo's Vector25 map (<code>ch.bafu.vec25-seen</code>). Inside it, cells without a survey value are filled with a straight slope from the shoreline to the nearest survey value. The contour lines are drawn from the grid every 10 m for display only.</p>
 <p>The contour interval is whatever the map has, often 10 m, or 20 m in the high-mountain classes (<code>Hochgebirge</code>), sometimes with extra lines in between; the README lists it per lake. The <a href="data.html">raw data page</a> draws every file as published.</p>
 
 <h2 id="lake-mesh">lake_mesh.json</h2>
@@ -26,7 +27,7 @@
 <div class="tw"><table>
 <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
 <tr><td><code>v</code></td><td>[x, y, z][]</td><td>Vertices; <code>z</code> in m NHN. Every vertex lies on a contour, on the shoreline (at water level), or on a densifying grid inside a wide triangle (interpolated between its two bounding contour levels).</td></tr>
-<tr><td><code>f</code></td><td>[a, b, c][]</td><td>Triangles as vertex indices. The last <code>meta.overspan_faces</code> triangles span a missing contour line.</td></tr>
+<tr><td><code>f</code></td><td>[a, b, c][]</td><td>Triangles as vertex indices. The last <code>meta.overspan_faces</code> triangles are inferred: they span a missing contour line or, in a survey grid, have no survey value.</td></tr>
 <tr><td><code>shore</code></td><td>[x, y][]</td><td>Outer shoreline ring (DTK50 lake polygon).</td></tr>
 <tr><td><code>islands</code></td><td>[x, y][][]</td><td>Island rings.</td></tr>
 <tr><td><code>contours</code></td><td>{h, xy}[]</td><td>Source contour lines after cleaning: level <code>h</code> in m NHN and its vertices.</td></tr>
@@ -35,6 +36,7 @@
 <tr><td><code>meta.water_level_nhn</code></td><td>number</td><td>Water level.</td></tr>
 <tr><td><code>meta.contour_levels</code></td><td>number[]</td><td>Contour levels present, m NHN.</td></tr>
 <tr><td><code>meta.grid_m</code>, <code>meta.densify_m</code>, <code>meta.span_m</code></td><td>number</td><td>Build parameters: densifying grid spacing, vertex spacing along contours, and the largest gap between adjacent levels (a triangle spanning more counts as overspan).</td></tr>
+<tr><td><code>meta.measured</code>, <code>meta.height_ref</code>, <code>meta.max_error_m</code></td><td>boolean, string, number</td><td>Survey-grid lakes only: the bed is measured, the height system (<code>LN02</code>), and the largest vertical error of the simplified mesh.</td></tr>
 <tr><td><code>meta.vertices</code>, <code>meta.faces</code>, <code>meta.flat_faces</code>, <code>meta.inferred_faces</code>, <code>meta.overspan_faces</code></td><td>number</td><td>Counts.</td></tr>
 <tr><td><code>meta.source</code>, <code>meta.shoreline_source</code></td><td>string</td><td>Provenance.</td></tr>
 <tr><td><code>meta.bbox_wgs84</code></td><td>[[lon, lat], [lon, lat]]</td><td>South-west and north-east corners.</td></tr>
@@ -44,12 +46,13 @@
 <p>The data says different amounts about different triangles. Readers should keep them apart, as the viewer does:</p>
 <div class="tw"><table>
 <tr><th>Class</th><th>Rule</th><th>What it means</th></tr>
+<tr><td>Measured</td><td>Survey-grid lakes: every triangle not among the last <code>overspan_faces</code>.</td><td>All three corners and the middle have survey values; the simplified surface is within <code>meta.max_error_m</code> of the averaged grid.</td></tr>
 <tr><td>Sloped</td><td>Corners on two adjacent contour levels.</td><td>A straight slope between two surveyed contours. Steps inside one interval are not represented.</td></tr>
 <tr><td>Flat</td><td>All three corners on one contour level.</td><td>A plateau the contours cannot resolve; the real bed may be lower.</td></tr>
 <tr><td>Inferred</td><td>A corner above the shallowest contour (on the shoreline ring), or among the last <code>overspan_faces</code>.</td><td>Not surveyed: a straight slope from the shoreline to the shallowest contour, or across a missing contour line.</td></tr>
 </table></div>
 
 <h2 id="licences">Licence</h2>
-<p>DTK50 Vektor and DGM5 (the 5 m laser-scan elevation model): CC BY 4.0, Bayerische Vermessungsverwaltung (Bavarian Surveying Administration) – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>. The pipeline is in the <a href="https://github.com/michidk/seegrund">repository</a>.</p>
+<p>DTK50 Vektor and DGM5 (the 5 m laser-scan elevation model): CC BY 4.0, Bayerische Vermessungsverwaltung (Bavarian Surveying Administration) – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>. swissBATHY3D, swissALTI3D and SWISSIMAGE: swisstopo, free use with source credit (<a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">terms</a>); Vector25 lakes: Federal Office for the Environment (BAFU) and swisstopo. The pipeline is in the <a href="https://github.com/michidk/seegrund">repository</a>.</p>
 </main>
 </body></html>

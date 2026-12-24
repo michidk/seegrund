@@ -1,0 +1,51 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  461400.0,
+  5218900.0
+ ],
+ "water_level_nhn": 413.7,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  260.0,
+  270.0,
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "name": "Zugersee",
+ "vertices": 118199,
+ "faces": 229680,
+ "flat_faces": 0,
+ "inferred_faces": 18247,
+ "overspan_faces": 18247,
+ "source": "swisstopo swissBATHY3D Zugersee (1 m grid, survey 2016), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 91); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.453933278039122,
+   47.06119588416301
+  ],
+  [
+   8.527114894488536,
+   47.18316062916079
+  ]
+ ]
+}

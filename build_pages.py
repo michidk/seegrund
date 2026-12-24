@@ -71,6 +71,7 @@ def outline(slug):
 def facts(M):
   """Picker card facts: the deepest contour below the water level (not the true deepest point) and the water area."""
   w=M['meta']['water_level_nhn'];a=Polygon(M['shore']).area-sum(Polygon(i).area for i in M.get('islands',[]))
+  if M['meta'].get('measured'):return dict(deepest=round(w-min(v[2] for v in M['v'])),area_km2=round(a/1e6,1))  # survey grid: the true deepest point
   return dict(deepest=round(w-min(c['h'] for c in M['contours'])) if M['contours'] else None,area_km2=round(a/1e6,1))
 lakes=[]
 for f in sorted(glob.glob('lakes/*.json')):

@@ -9,8 +9,8 @@ export class Ground {
   readonly idx: Uint32Array;
   readonly min: [number, number];
   readonly max: [number, number];
-  /** Data quality per face: 0 sloped (between two contours), 1 flat (one contour on all corners, no relief information),
-   *  2 inferred (touching the shoreline ring or spanning a missing contour line). */
+  /** Data quality per face: 0 sloped (between two contours) or, for a measured grid, measured; 1 flat (one contour on all corners,
+   *  no relief information); 2 inferred (touching the shoreline ring, spanning a missing contour line, or without survey value). */
   readonly faceClass: Uint8Array;
   /** Face found by the last successful bed() call. */
   lastFace = -1;
@@ -46,7 +46,7 @@ export class Ground {
     for (let n = 0; n < F.length; n++) {
       idx.set(F[n], 3 * n);
       const za = V[F[n][0]][2], zb = V[F[n][1]][2], zc = V[F[n][2]][2];
-      this.faceClass[n] = n >= firstOverspan || za > top || zb > top || zc > top ? 2 : za === zb && zb === zc ? 1 : 0;
+      this.faceClass[n] = n >= firstOverspan ? 2 : lake.meta.measured ? 0 : za > top || zb > top || zc > top ? 2 : za === zb && zb === zc ? 1 : 0;
     }
     this.gnx = Math.ceil((x1 - x0) / CELL) + 1;
     for (let t = 0; t < idx.length; t += 3) {

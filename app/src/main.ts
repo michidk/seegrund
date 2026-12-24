@@ -167,7 +167,7 @@ async function start() {
 
   // One scene, three views: switching only swaps the camera, the controls and the cards; nothing is reloaded.
   const TEXT: Record<View, string[]> = {
-    orbit: [`Lake-bed model · water level ${W} m NHN`, "", "", ""],
+    orbit: [`Lake-bed model · water level ${W} m ${D.meta.height_ref ?? "NHN"}`, "", "", ""],
     fp: ["Free camera", "up, down", "fast", "Fly anywhere, above or below the water. You stay 1.5 m above the bed or ground."],
     dive: ["Dive simulator", "ascend, descend while swimming", "DPV scooter, much faster underwater", "You walk on land and swim once the water is deeper than eye height. Leave the water at the shore."],
   };
@@ -222,9 +222,12 @@ async function start() {
       const x = ray.origin.x + ray.direction.x * hit, n = ray.origin.z + ray.direction.z * hit;
       const at = `E ${(x + origin[0]).toFixed(0)}  N ${(n + origin[1]).toFixed(0)} (EPSG:25832)   `;
       const b = ground.bed(x, n);
-      if (b === null) return void (read.textContent = `${at}land ${(W + (ground.height(x, n) ?? 0)).toFixed(1)} m NHN (DGM5)`);
-      const how = ground.faceClass[ground.lastFace] === 2 ? "(inferred: linear from shoreline 0 m to the shallowest contour, no survey data)" : "(TIN, linear between contour lines)";
-      read.textContent = `${at}bed ${(W + b).toFixed(1)} m NHN   depth ${(-b).toFixed(1)} m ${how}`;
+      const ref = D.meta.height_ref ?? "NHN", grid = D.meta.measured;
+      if (b === null) return void (read.textContent = `${at}land ${(W + (ground.height(x, n) ?? 0)).toFixed(1)} m ${ref} (${grid ? "swissALTI3D" : "DGM5"})`);
+      const how = ground.faceClass[ground.lastFace] === 2
+        ? grid ? "(inferred: linear from shoreline 0 m to the nearest survey value)" : "(inferred: linear from shoreline 0 m to the shallowest contour, no survey data)"
+        : grid ? "(measured: survey grid, simplified)" : "(TIN, linear between contour lines)";
+      read.textContent = `${at}bed ${(W + b).toFixed(1)} m ${ref}   depth ${(-b).toFixed(1)} m ${how}`;
     }, 120);
   });
 

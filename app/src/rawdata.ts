@@ -93,11 +93,18 @@ async function start() {
     canvas.onpointermove = (m) => { cx -= (m.clientX - lx) / scale; cn += (m.clientY - ly) / scale; lx = m.clientX; ly = m.clientY; redraw(); };
     canvas.onpointerup = () => { canvas.onpointermove = hover; };
   };
-  const read = $("read"), CLASS = ["sloped between two contours", "flat (one contour level)", "inferred, not surveyed"];
+  const grid = mesh.meta.measured, ref = mesh.meta.height_ref ?? "NHN";
+  const read = $("read"), CLASS = [grid ? "measured (survey grid, simplified)" : "sloped between two contours", "flat (one contour level)", "inferred, not surveyed"];
+  if (grid) {
+    $("con-src").textContent = "isobaths drawn from the survey grid";
+    $("shore-src").textContent = "Vector25 lake polygon and islands";
+    $("lmid").textContent = "measured";
+    $("k-inf").textContent = "Inferred: no survey value (shallow zone, holes)";
+  }
   const hover = (e: PointerEvent) => {
     const [x, n] = local(e), h = ground.bed(x, n);
     const pos = `E ${(ox + x).toFixed(1)} · N ${(oy + n).toFixed(1)}`;
-    read.innerHTML = h === null ? `${pos}<br>outside the lake bed` : `${pos}<br><b>${(-h).toFixed(1)} m deep</b> · ${(W + h).toFixed(1)} m NHN<br>${CLASS[ground.faceClass[ground.lastFace]]}`;
+    read.innerHTML = h === null ? `${pos}<br>outside the lake bed` : `${pos}<br><b>${(-h).toFixed(1)} m deep</b> · ${(W + h).toFixed(1)} m ${ref}<br>${CLASS[ground.faceClass[ground.lastFace]]}`;
   };
   canvas.onpointermove = hover;
 
@@ -105,11 +112,11 @@ async function start() {
   const pct = (c: number) => `${counts[c].toLocaleString("en")} (${((counts[c] / F.length) * 100).toFixed(1)} %)`;
   const m = mesh.meta as LakeMesh["meta"] & Record<string, unknown>;
   const rows: [string, string][] = [
-    ["Water level", `${W} m NHN`],
+    ["Water level", `${W} m ${ref}`],
     ["Contour levels", m.contour_levels.map((l) => `${Math.round(W - l)}`).reverse().join(", ") + " m deep"],
     ["Vertices", V.length.toLocaleString("en")],
     ["Triangles", F.length.toLocaleString("en")],
-    ["Sloped", pct(0)],
+    [grid ? "Measured" : "Sloped", pct(0)],
     ["Flat", pct(1)],
     ["Inferred", pct(2)],
     ["Origin (EPSG:25832)", `${ox}, ${oy}`],

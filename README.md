@@ -5,7 +5,7 @@
 <h1 align="center">Seegrund</h1>
 
 <p align="center">
-  <b>Walk, fly and dive through the beds of 22 Bavarian lakes, built only from official open survey data.</b><br>
+  <b>Walk, fly and dive through the beds of 22 Bavarian lakes and one Swiss lake, built only from official open survey data.</b><br>
   Lake-bed contours, laser-scanned terrain and aerial photos become a browser 3D scene that keeps measured and inferred depths apart.
 </p>
 
@@ -103,6 +103,8 @@ Depth is the water level minus the deepest contour line on the map, so the real 
 | Seehamer See | 652.8 | 13 m | 10 m |
 | Riegsee | 655.4 | 5 m | one contour |
 
+**Zugersee (Swiss pilot)** is the one lake built from a measured survey instead of contour lines: swisstopo's swissBATHY3D, a 1 m sonar and laser grid, averaged to 2 m and simplified to within 0.5 m. Water level 413.7 m (Swiss levelling LN02, not NHN), deepest point 198 m, 99.8 % of the bed area measured; the rest (0.08 km²) is a thin strip at the shoreline and a few holes, filled linearly. Its land is swissALTI3D, its photos SWISSIMAGE and its shoreline the Vector25 lake polygon.
+
 Riegsee has a single contour line, so most of its bed is an inferred shelf. Land without DGM5 data (Austria, at Eibsee and Alpsee) is left open rather than filled.
 
 ## Sources
@@ -115,6 +117,7 @@ All map data is from the Bayerische Vermessungsverwaltung under CC BY 4.0.
 | Shoreline | DTK50 Vektor `dtk50_flaeche`, class `Binnensee*` | Clips the bed, cuts the lake out of the land grid, draws the water surface. Never an elevation sample. |
 | Land | DGM5 XYZ tiles (`download1.bayernwolke.de/a/dgm/dgm5xyz/{E}_{N}.zip`), DHHN2016 | 5 m laser-scan terrain with the lake area blanked. |
 | Imagery | DOP40 WMS `geoservices.bayern.de/od/wms/dop/v1/dop40`, layer `by_dop40c` | Orthophoto draped on the land and the water surface, fetched by the viewer at runtime (one 2 km tile at a time); `app.json` holds the request URL. |
+| Zugersee | swissBATHY3D (STAC `ch.swisstopo.swissbathy3d`), swissALTI3D 2 m (STAC `ch.swisstopo.swissalti3d`), SWISSIMAGE WMS `wms.geo.admin.ch`, Vector25 lakes `ch.bafu.vec25-seen`; swisstopo and BAFU, free use with source credit | The same four layers for the Swiss pilot, built by `build_lake_grid.py`. |
 | Places | OpenStreetMap via Overpass (`build_pois.py`), ODbL, © OpenStreetMap contributors; icons from Tabler Icons (MIT) | Towns, peaks, marinas, ferry piers, viewpoints, castles, stations and dive sites as labelled icons. Not an elevation source. |
 | Models | Sticks & Clay project "Starnberger See Lakeside Vegetation", GLB files in `assets/models/` | Decoration only, described below. |
 
@@ -145,7 +148,7 @@ The models dress the scene and carry no data:
 `./pipeline.sh lakes/<slug>.json` runs these steps; each is idempotent and caches downloads under `source/`.
 
 1. `extract.py` streams `dtk50.gpkg` out of the LDBV zip (no full download).
-2. `build_lake_mesh.py` writes `lake_mesh.json`, `lake_mesh.obj` and `lake_mesh_meta.json`.
+2. `build_lake_mesh.py` writes `lake_mesh.json`, `lake_mesh.obj` and `lake_mesh_meta.json`. Configs with a `bathy` entry use `build_lake_grid.py` instead, which builds the same files from a survey grid (needs `pydelatin`, `matplotlib` and, for swissALTI3D land, `rasterio`).
 3. `build_terrain.py` writes the land grid and downloads missing DGM5 tiles into `source/dgm5/`.
 4. `build_texture.py` writes the land masks (`tex/*m.png`, committed) and local orthophoto copies for the older pages (not committed).
 5. `build_pois.py` and `build_osm.py` fetch places, buildings, trees and shore objects from Overpass.
@@ -171,8 +174,8 @@ Then run `./pipeline.sh lakes/<slug>.json`.
 
 The contour interval is read from the data (10 m at Starnberg, 20 m at Walchensee), so a coarser lake has proportionally more interpolated surface between measured lines. Check first that the DTK50 carries underwater contours for the lake; it has none for small ponds such as the Echinger Weiher.
 
-For lakes outside Bavaria, replace the four source entries with that state's equivalents: contour vector, lake polygon, DGM tile URL pattern and orthophoto WMS. The scripts only assume a GeoPackage line layer with a numeric elevation field, 1 km XYZ terrain tiles and a WMS.
+For another Swiss lake, copy `lakes/zugersee.json` and change the swissBATHY3D zip, the Vector25 feature id and the water level. For lakes elsewhere, replace the four source entries with that state's equivalents: contour vector, lake polygon, DGM tile URL pattern and orthophoto WMS. The scripts only assume a GeoPackage line layer with a numeric elevation field, 1 km XYZ terrain tiles and a WMS.
 
 ## Attribution
 
-Any published output must credit "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de" (DTK50 Vektor, DGM5, DOP40, CC BY 4.0) and "© OpenStreetMap contributors" (ODbL).
+Any published output must credit "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de" (DTK50 Vektor, DGM5, DOP40, CC BY 4.0) and "© OpenStreetMap contributors" (ODbL). Zugersee adds "swisstopo" (swissBATHY3D, swissALTI3D, SWISSIMAGE) and "BAFU" (Vector25 lakes).

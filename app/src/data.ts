@@ -9,8 +9,12 @@ export interface LakeMesh {
     span_m?: number;
     flat_faces: number;
     inferred_faces?: number;
-    /** The last n faces span a missing contour line; they count as inferred. */
+    /** The last n faces are inferred: they span a missing contour line, or (measured grid) have no survey value. */
     overspan_faces?: number;
+    /** Bed from a measured survey grid (swissBATHY3D) instead of contour lines: every face but the last overspan_faces is measured. */
+    measured?: boolean;
+    /** Height system of all elevations; absent means NHN (DHHN2016). */
+    height_ref?: string;
   };
   /** Vertices: [east, north, elevation]. */
   v: number[][];

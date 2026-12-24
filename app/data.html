@@ -9,12 +9,12 @@
     <div class="sec">Layers</div>
     <label class="sw"><span>Triangles</span><input id="l-tri" type="checkbox" checked></label>
     <label class="sw"><span>Triangle edges</span><input id="l-edge" type="checkbox"></label>
-    <label class="sw"><span>Contour lines<small>source DTK50 contours</small></span><input id="l-con" type="checkbox" checked></label>
-    <label class="sw"><span>Shoreline<small>DTK50 lake polygon and islands</small></span><input id="l-shore" type="checkbox" checked></label>
+    <label class="sw"><span>Contour lines<small id="con-src">source DTK50 contours</small></span><input id="l-con" type="checkbox" checked></label>
+    <label class="sw"><span>Shoreline<small id="shore-src">DTK50 lake polygon and islands</small></span><input id="l-shore" type="checkbox" checked></label>
     <div class="sec">Legend</div>
-    <div id="bar"></div><div class="lr"><span>0 m</span><span>sloped between two contours</span><span id="lmax"></span></div>
+    <div id="bar"></div><div class="lr"><span>0 m</span><span id="lmid">sloped between two contours</span><span id="lmax"></span></div>
     <div class="key"><i style="background:var(--flat)"></i>Flat: one contour on all corners, no relief information</div>
-    <div class="key"><i style="background:var(--inferred)"></i>Inferred: touches the shoreline or spans a missing contour</div>
+    <div class="key"><i style="background:var(--inferred)"></i><span id="k-inf">Inferred: touches the shoreline or spans a missing contour</span></div>
     <div class="card-in num" id="read" aria-live="polite">Hover the map</div>
     <div class="sec">Mesh</div>
     <table class="kv num" id="meta"></table>
