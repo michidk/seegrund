@@ -1,0 +1,40 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  561000.0,
+  5144900.0
+ ],
+ "water_level_nhn": 1790.6,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  1720.0,
+  1730.0,
+  1740.0,
+  1750.0,
+  1760.0,
+  1770.0,
+  1780.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Silvaplanersee",
+ "vertices": 19771,
+ "faces": 37904,
+ "flat_faces": 0,
+ "inferred_faces": 10247,
+ "overspan_faces": 10247,
+ "source": "swisstopo swissBATHY3D Silvaplanersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 147); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   9.774796541828692,
+   46.43652544728963
+  ],
+  [
+   9.812707410497886,
+   46.47272399020789
+  ]
+ ]
+}
