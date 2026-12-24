@@ -1,0 +1,58 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  421100.0,
+  5174900.0
+ ],
+ "water_level_nhn": 563.7,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0,
+  410.0,
+  420.0,
+  430.0,
+  440.0,
+  450.0,
+  460.0,
+  470.0,
+  480.0,
+  490.0,
+  500.0,
+  510.0,
+  520.0,
+  530.0,
+  540.0,
+  550.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.98,
+ "unsurveyed_km2": 0.0,
+ "name": "Brienzersee",
+ "vertices": 149756,
+ "faces": 294611,
+ "flat_faces": 0,
+ "inferred_faces": 13674,
+ "overspan_faces": 13674,
+ "source": "swisstopo swissBATHY3D Brienzersee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 66); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   7.884768005738479,
+   46.687688219919536
+  ],
+  [
+   8.04963957871341,
+   46.758215823716185
+  ]
+ ]
+}
