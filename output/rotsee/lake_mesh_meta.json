@@ -1,0 +1,34 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  447900.0,
+  5213100.0
+ ],
+ "water_level_nhn": 419.4,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  410.0
+ ],
+ "grid_m": 2,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 0.0,
+ "name": "Rotsee",
+ "vertices": 3313,
+ "faces": 6007,
+ "flat_faces": 0,
+ "inferred_faces": 4185,
+ "overspan_faces": 4185,
+ "source": "swisstopo swissBATHY3D Rotsee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 86); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.299980935127367,
+   47.06313099269018
+  ],
+  [
+   8.328012141081244,
+   47.076172519944116
+  ]
+ ]
+}
