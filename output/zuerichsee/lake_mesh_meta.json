@@ -1,0 +1,46 @@
+{
+ "crs": "EPSG:25832",
+ "origin": [
+  480500.0,
+  5236200.0
+ ],
+ "water_level_nhn": 405.9,
+ "height_ref": "LN02",
+ "measured": true,
+ "contour_levels": [
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0,
+  360.0,
+  370.0,
+  380.0,
+  390.0,
+  400.0
+ ],
+ "grid_m": 4,
+ "max_error_m": 0.5,
+ "unsurveyed_km2": 3.77,
+ "name": "Z\u00fcrichsee",
+ "vertices": 86200,
+ "faces": 164508,
+ "flat_faces": 0,
+ "inferred_faces": 39584,
+ "overspan_faces": 39584,
+ "source": "swisstopo swissBATHY3D Z\u00fcrichsee (1 m grid), heights LN02, free use with source credit",
+ "shoreline_source": "BAFU lakes from swisstopo Vector25 (ch.bafu.vec25-seen, feature 60); faces touching it without survey values are inferred",
+ "bbox_wgs84": [
+  [
+   8.536327483086112,
+   47.19048225440949
+  ],
+  [
+   8.947757745349575,
+   47.36782730470316
+  ]
+ ]
+}
