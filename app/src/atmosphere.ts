@@ -110,8 +110,9 @@ export function createAtmosphere(scene: Scene, mapCamera: Camera, eyeCamera: Cam
     transparentToSun: (mesh) => void shafts.excludedMeshes.push(mesh),
     update(view, camera, depth, visibility) {
       const map = view === "orbit", under = depth > 0;
-      const daylight = (self.daylight = under ? Math.max(0.12, Math.exp(-depth / 28)) : 1);
-      if (under) Color3.LerpToRef(SHALLOW, DEEP, Math.min(1, depth / 60), fogColor);
+      const dark = under && view === "dive" ? depth : 0; // the free camera stays lit at any depth; only the dive darkens
+      const daylight = (self.daylight = Math.max(0.12, Math.exp(-dark / 28)));
+      if (under) Color3.LerpToRef(SHALLOW, DEEP, Math.min(1, dark / 60), fogColor);
       else fogColor.copyFrom(map ? MAP_BACKGROUND : AIR);
       const density = map ? 0 : under ? (0.012 + 0.02 * (1 - daylight)) / visibility : 0.00012;
       scene.fogDensity = density;
