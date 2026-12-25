@@ -20,6 +20,9 @@ import { createWater } from "./water";
 import { createDiverShadow } from "./shadow";
 import { showPicker } from "./picker";
 
+// iOS Safari ignores user-scalable=no; block its pinch-zoom gesture directly
+document.addEventListener("gesturestart", (e) => e.preventDefault());
+
 type View = "orbit" | "fp" | "dive";
 const VIEWS: View[] = ["orbit", "fp", "dive"];
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
